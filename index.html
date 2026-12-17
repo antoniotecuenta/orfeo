@@ -333,6 +333,30 @@ h1 i{color:var(--ember);font-style:normal}
 #s-proy{width:100%;background:#1b1829;border:2px solid #3b3552;padding:8px 10px;font-family:'VT323',monospace;font-size:22px;margin-top:6px}
 .s-vista{margin:12px 0 14px;color:var(--dim)}
 .s-vista b{color:var(--gold);font-weight:400}
+
+/* computadora: tres columnas, como una consola */
+@media (min-width:1100px){
+  #v-inicio{padding:0 340px 0 300px;background:#07060b radial-gradient(circle at 50% 0,#151225,#07060b 70%)}
+  .top{right:auto;width:300px;bottom:0;padding:28px 22px;border-bottom:0;border-right:2px solid #3b3552;box-shadow:2px 0 0 #07060b;display:flex;flex-direction:column;gap:14px}
+  .top-a{flex-wrap:wrap;margin:0;gap:10px 12px}
+  .top-a::before{content:'Orfeo.';display:block;width:100%;font-family:'Press Start 2P',monospace;font-size:20px;color:var(--gold);text-shadow:0 3px 0 #6b4a2e;margin-bottom:10px}
+  .top .xp{margin:0;height:16px}
+  .top-pal{margin-left:0}
+  .menu-b{display:none}
+  .mundo{max-width:560px;padding-top:0;padding-bottom:40px}
+  .logo{top:0}
+  .accion{z-index:9;left:0;right:auto;width:300px;bottom:0;border-top:2px solid #3b3552;border-right:2px solid #3b3552;padding:18px 22px 24px;background:#0d0b14}
+  .narra{margin-bottom:14px}
+  .acc-b{flex-direction:column;align-items:stretch}
+  .acc-b #a-ir{order:-1;max-width:none;min-height:60px}
+  .acc-b .pxbtn.mini{min-height:44px}
+  body[data-vista=inicio] #menu,body:not([data-vista]) #menu{display:flex!important;position:fixed;inset:0 0 0 auto;width:340px;background:transparent;padding:0;z-index:7}
+  #menu .mpanel{width:100%;max-width:none;max-height:none;height:100%;border-radius:0;border:0;border-left:2px solid #3b3552;box-shadow:-2px 0 0 #07060b}
+  .mcerrar{display:none}
+  #v-canto .c-barra,#c-escena,.c-pasado,.c-pie{max-width:680px}
+  .d-texto{font-size:30px}
+  .c-pasado p{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -508,7 +532,7 @@ const tituloDe=s=>s.titulo||(fmtDia(s.inicio)+', '+fmtHora(s.inicio));
 function parrafos(s){const out=[];for(const f of s.frag||[]){if(f.p||!out.length)out.push([]);out[out.length-1].push(f.t)}return out.map(p=>p.join(' '))}
 const plano=s=>parrafos(s).join('\n\n');
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
-function mostrar(v){for(const x of document.querySelectorAll('.vista'))x.classList.toggle('on',x.id==='v-'+v);vista=v;window.scrollTo(0,0);arrancar()}
+function mostrar(v){for(const x of document.querySelectorAll('.vista'))x.classList.toggle('on',x.id==='v-'+v);vista=v;document.body.dataset.vista=v;window.scrollTo(0,0);arrancar()}
 let vista='inicio';
 
 /* ventana de mensaje: devuelve el data-r del botón tocado */
@@ -785,8 +809,9 @@ const luzCumbre=w=>.08+.6*Math.min(1,w/umbral((P.cumbre||NZ())-1));
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* sonidos de 8 bits */
-let AC=null;
-function ac(){if(S.sonido===false)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+let AC=null,gesto=false;
+for(const ev of['pointerdown','keydown','touchstart'])addEventListener(ev,()=>{gesto=true},{capture:true,passive:true});
+function ac(){if(S.sonido===false||!gesto)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function nota(f,t0,d,tipo,vol){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=tipo||'square';o.frequency.setValueAtTime(f,t);
   g.gain.setValueAtTime(vol||.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
 const SFX={
@@ -934,6 +959,9 @@ function cuadro(tm){
   if(!quieto&&(vista==='inicio'||vista==='canto'))raf=requestAnimationFrame(cuadro);
 }
 function arrancar(){if(!raf&&T()&&fondo)raf=requestAnimationFrame(cuadro)}
+// sin animaciones ("reducir movimiento"), el mapa se repinta al desplazarse o cambiar de tamaño
+addEventListener('scroll',()=>{if(quieto)arrancar()},{passive:true});
+addEventListener('resize',()=>arrancar());
 
 /* ---------- pantallas ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;e.stopPropagation();cortarTipeo();mostrar('inicio');renderInicio();entrarMundo()});
