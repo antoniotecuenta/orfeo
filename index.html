@@ -401,8 +401,8 @@ h1 i{color:var(--ember);font-style:normal}
 .pextra{display:none}
 @media (min-width:1100px){
   .pextra{display:flex;flex:1;min-height:0;align-items:center;justify-content:center;padding-bottom:var(--acc,300px)}
-  .retrato{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%;min-height:0}
-  .retrato canvas{width:min(200px,100%);height:auto;max-height:calc(100% - 40px);aspect-ratio:1;image-rendering:pixelated;border:2px solid #3b3552;box-shadow:0 0 0 2px #07060b,0 6px 0 #07060b;min-height:0}
+  .retrato{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .retrato canvas{width:160px;height:160px;image-rendering:pixelated;border:2px solid #3b3552;box-shadow:0 0 0 2px #07060b,0 6px 0 #07060b}
   .ret-n{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--gold)}
   .px-sig{margin-top:6px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border:2px solid #3b3552;background:#1b1829;padding:10px;margin-bottom:12px}
   .px-sig canvas{width:64px;height:64px;image-rendering:pixelated;opacity:.75}
@@ -440,7 +440,7 @@ h1 i{color:var(--ember);font-style:normal}
   </div>
   <div class="mundo" id="mundo-wrap">
     <div class="logo"><h1>Orfeo<i>.</i></h1><p class="vt">No mires atrás</p><p class="vt logo-m" id="logo-m"></p></div>
-    <canvas class="pix" id="mundo" aria-label="Mapa del descenso: toca una zona abierta para escuchar su canto"></canvas>
+    <canvas class="pix" id="mundo" aria-label="Mapa del descenso: toca una zona abierta para leer su fragmento"></canvas>
   </div>
   <div class="accion" id="accion">
     <div class="vt narra" id="h-faltan"></div>
@@ -543,7 +543,7 @@ h1 i{color:var(--ember);font-style:normal}
     <div class="ofrendas" id="ofrendas"></div>
   </div>
   <div class="mt-c" data-c="codice" hidden>
-    <p class="vt msub">Personajes, lugares y mitos del canto. Cada zona que abres revela fichas nuevas · <span id="c-cuenta"></span></p>
+    <p class="vt msub">Personajes, lugares y mitos de la historia. Cada zona que abres revela fichas nuevas · <span id="c-cuenta"></span></p>
     <div class="codice" id="codice"></div>
   </div>
   <div class="mt-c" data-c="textos" hidden>
@@ -585,7 +585,7 @@ h1 i{color:var(--ember);font-style:normal}
   <div class="rv-n" id="rv-n"></div>
   <div class="rv-sub" id="rv-sub"></div>
   <div id="rv-of"></div>
-  <div class="rv-b"><button type="button" class="pxbtn pri" data-rv="leer">Leer el canto</button><button type="button" class="pxbtn" data-rv="mapa">Ver el mapa</button></div>
+  <div class="rv-b"><button type="button" class="pxbtn pri" data-rv="leer">Leer el fragmento</button><button type="button" class="pxbtn" data-rv="mapa">Ver el mapa</button></div>
   <button type="button" class="rv-luego" data-rv="ok">Luego</button>
 </div></div>
 
@@ -1083,7 +1083,7 @@ function pintarHud(){
   $('h-zona').textContent=n>=NZ()?'Completo':'Zona '+rom(n)+'/'+rom(NZ()-1);
   $('h-xp').style.width=Math.round(avance(w,n)*100)+'%';
   $('h-faltan').innerHTML=(n<NZ()?`${esc(heroeNombre())} necesita <b>${nf(umbral(n)-w)}</b> palabras para llegar a <b>${esc(P.zonas[n].n)}</b>`+(t.ofrendas[n]?`<br><span style="color:var(--dim)">Premio: ${esc(t.ofrendas[n])}</span>`:''):`<b>${nf(w)}</b> palabras · recorriste el descenso`)
-    +(k?`<br><span style="color:var(--ember)">${k} ${k===1?'canto':'cantos'} sin escuchar: toca el "!" en el mapa</span>`:'')
+    +(k?`<br><span style="color:var(--ember)">${k} ${k===1?'fragmento':'fragmentos'} sin leer: toca el "!" en el mapa</span>`:'')
     +(!k&&fichasNuevas()?`<br><span style="color:var(--ember)">${fichasNuevas()} ${fichasNuevas()===1?'ficha nueva':'fichas nuevas'} en el Códice (menú)</span>`:'');
 }
 // vuelve al mundo: si hay zonas nuevas, la niebla se abre y Orfeo camina hasta donde llegaste
@@ -1138,7 +1138,16 @@ function pintarExtra(){
   g.fillStyle='rgba(5,4,10,.45)';g.fillRect(34,104,60,4);
   sprite(g,P.heroe,64,106,4,false);
   $('ret-n').textContent=heroeNombre();
+  ajustarRetrato();
 }
+// el retrato ocupa el espacio libre entre tu estado y la narración, sin depender de alturas en porcentaje
+function ajustarRetrato(){
+  const c=$('ret');if(!c||!matchMedia('(min-width:1100px)').matches)return;
+  const arriba=$('pextra').getBoundingClientRect().top,abajo=$('accion').getBoundingClientRect().top;
+  const lado=Math.floor(Math.min(220,$('pextra').clientWidth-8,abajo-arriba-56));
+  $('pextra').style.visibility=lado<56?'hidden':'visible';c.style.width=c.style.height=Math.max(56,lado)+'px';
+}
+addEventListener('resize',ajustarRetrato);
 
 /* ---------- nueva temporada: ¿qué vas a escribir? ---------- */
 let metaSel=0;
@@ -1282,7 +1291,7 @@ function pintarMundos(){
       return `<div class="wcarta ${actual?'on':''}"><canvas width="72" height="72" data-w="${esc(m.id)}"></canvas><div>
         <h4>${esc(m.titulo)}</h4><div class="wobra">${esc(m.obra)} · ${esc(m.autor)}${m.traductor?` · trad. ${esc(m.traductor)}`:''}</div>
         <div class="west">${m.zonas.length} zonas${t&&t.meta?` · meta <b>${nf(t.meta)}</b>`:''}${w?` · <b>${nf(w)}</b> palabras`:''}</div>
-        ${necesita?`<div class="west ${tiene?'ok':''}">${tiene?'Libro cargado en este dispositivo':'Necesita tu ePub para leer los cantos'}</div>`:''}
+        ${necesita?`<div class="west ${tiene?'ok':''}">${tiene?'Libro cargado en este dispositivo':'Necesita tu ePub para leer la historia'}</div>`:''}
         <div class="wbtns">${actual?'<button type="button" class="pxbtn pri" disabled>Jugando</button>':`<button type="button" class="pxbtn pri" data-jugar="${esc(m.id)}">Jugar</button>`}
           ${necesita?`<button type="button" class="pxbtn" data-epub="${esc(m.id)}">${tiene?'Cambiar ePub':'Cargar ePub'}</button>`:''}</div>
       </div></div>`}).join('')}).join('');
@@ -1392,7 +1401,7 @@ function partir(p){
 const CT={i:0,fr:[],k:-1,tip:null,lleno:true};
 function abrirCanto(i){
   if(P.modo==='libro')return abrirLibro(i);
-  if(activa())return mensaje(`<h3>Todavía no</h3><p class="sub">Tienes una sesión en curso. Los cantos se escuchan cuando terminas de escribir, nunca mientras.</p>`,[['ok','Entendido','pri']]);
+  if(activa())return mensaje(`<h3>Todavía no</h3><p class="sub">Tienes una sesión en curso. La historia se lee cuando terminas de escribir, nunca mientras.</p>`,[['ok','Entendido','pri']]);
   const t=T(),z=P.zonas[i];cortarTipeo();
   CT.i=i;CT.k=-1;CT.fr=[];
   if(i===0&&P.entrada)CT.fr.push({q:'',t:P.entrada});
@@ -1432,8 +1441,8 @@ function avanzar(){
 function finCanto(){
   const n=abiertas(),i=CT.i,z=P.zonas[i],fz=(P.codice||[]).filter(f=>f.z===i).length;
   $('dialogo').hidden=true;$('c-fin').hidden=false;
-  $('c-nota').hidden=!z.nota;$('c-nota').innerHTML=z.nota?`<span class="px">Lo que acabas de escuchar</span><p>${esc(z.nota)}</p>`:'';
-  $('c-botones').innerHTML=(i+1<n?`<button type="button" class="pxbtn pri" data-c="sig">Siguiente canto</button>`:'')
+  $('c-nota').hidden=!z.nota;$('c-nota').innerHTML=z.nota?`<span class="px">Lo que acabas de leer</span><p>${esc(z.nota)}</p>`:'';
+  $('c-botones').innerHTML=(i+1<n?`<button type="button" class="pxbtn pri" data-c="sig">Siguiente fragmento</button>`:'')
     +`<button type="button" class="pxbtn ${i+1<n?'':'pri'}" data-c="mapa">Volver al mapa</button>`
     +(fz?`<button type="button" class="pxbtn" data-c="codice">Códice · ${fz}</button>`:'')
     +`<button type="button" class="pxbtn" data-c="otra">Otra vez</button>`;
@@ -1457,7 +1466,7 @@ function revelar(i,extra,fin){
     $('rv-t').textContent=fin?'Descenso completo':'Zona desbloqueada';
     const g=$('rv-spr').getContext('2d');g.clearRect(0,0,128,128);sprite(g,z.s,64,128,8,false);
     $('rv-n').textContent=rom(i)+' · '+z.n;
-    $('rv-sub').textContent=(extra>0?`y ${extra} ${extra===1?'zona más':'zonas más'} · `:'')+(fin?`subes a ${rango()}`:'un nuevo canto te espera');
+    $('rv-sub').textContent=(extra>0?`y ${extra} ${extra===1?'zona más':'zonas más'} · `:'')+(fin?`subes a ${rango()}`:'un nuevo fragmento te espera');
     $('rv-of').innerHTML=of?`<div class="rv-of"><small>Recompensa</small>${esc(of)}</div>`:'';
     const c=$('revelar');c.classList.remove('on');void c.offsetWidth;c.classList.add('on');
     c.onclick=e=>{const b=e.target.closest('[data-rv]');if(!b)return;c.classList.remove('on');c.onclick=null;res(b.dataset.rv)};
