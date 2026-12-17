@@ -391,11 +391,17 @@ h1 i{color:var(--ember);font-style:normal}
 .mundos.portada .wpanel{overflow-y:auto}
 .mundos.portada .mt-c{overflow:visible;max-width:1040px;margin:0 auto;width:100%;padding-bottom:40px}
 .mundos.portada .msub{text-align:center}
-@media (min-width:900px){
-  .mundos.portada .wlista{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:stretch}
-  .mundos.portada .wlista .wgrupo{grid-column:1/-1}
-  .mundos.portada .wcarta{margin:0}
-}
+.mundos.portada .msub{display:none}
+.mundos.portada .mt-c{max-width:860px}
+.mundos.portada .wgrupo{text-align:center;margin:26px 0 12px}
+.wcuad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,18px)}
+.wtile{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;color:var(--paper)}
+.wtile canvas{width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;border:2px solid #3b3552;box-shadow:0 0 0 2px #07060b,0 5px 0 #07060b;transition:transform .12s steps(2),border-color .12s}
+.wtile span{font-family:'Press Start 2P',monospace;font-size:clamp(6px,1.6vw,9px);line-height:1.6;text-align:center;color:var(--dim)}
+.wtile.on canvas{border-color:var(--gold)}
+.wtile.on span{color:var(--gold)}
+.wtile:hover canvas,.wtile:focus-visible canvas{transform:translateY(-4px);border-color:var(--gold)}
+.wtile:hover span{color:var(--paper)}
 /* lector de novela */
 #v-libro{position:fixed;inset:0;background:#0b0912;overflow:hidden}
 #v-libro.on{display:flex;flex-direction:column}
@@ -1310,6 +1316,8 @@ function pintarMundos(){
   const grupos=[['cuento','Relatos cortos · de 300 a 15.000 palabras'],['novela','Relatos largos · de 15.000 palabras en adelante']];
   $('mundos-lista').innerHTML=grupos.map(([tipo,nombre])=>{
     const ms=MUNDOS.filter(m=>(m.tipo||'cuento')===tipo);if(!ms.length)return'';
+    if(portada())return `<div class="wgrupo">${nombre.split(' · ')[0]}</div><div class="wcuad">`+ms.map(m=>
+      `<button type="button" class="wtile ${m===P?'on':''}" data-jugar="${esc(m.id)}" aria-label="Entrar a ${esc(m.titulo)}"><canvas width="72" height="72" data-w="${esc(m.id)}"></canvas><span>${esc(m.titulo)}</span></button>`).join('')+'</div>';
     return `<div class="wgrupo">${nombre}</div>`+ms.map(m=>{
       const t=S.mundos&&S.mundos[m.id],w=t?vivas().filter(s=>s.temp===t.clave&&s.cerrada).reduce((n,s)=>n+(s.palabras||0),0):0;
       const actual=m===P,necesita=m.modo==='libro',tiene=LIBROS.has(m.id);
