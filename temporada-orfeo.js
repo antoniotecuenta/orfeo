@@ -16,7 +16,22 @@ window.ORFEO_TEMPORADA = {
          r:'#e9573f', R:'#8f2a1e', b:'#1f3d63', B:'#4f86b8', c:'#9fd0ee', n:'#2f5a3a', N:'#5f9a52', h:'#e0b38a', H:'#b07e57',
          o:'#5a3a24', e:'#a9c3d6', E:'#dce9f2', p:'#4a3a6b' },
   heroe: 'orfeo',
+  fondo: { n: 'El trono de Hades', s: 'trono' }, // lo que espera al final, siempre bajo la niebla
   sprites: {
+    trono: [
+      '..G..........G..',
+      '..GG...GG...GG..',
+      '..RGGGGRRGGGGR..',
+      '..RRRRRRRRRRRR..',
+      '..RkkkkkkkkkkR..',
+      '..RkkkkkkkkkkR..',
+      '..RkkrkkkkrkkR..',
+      '..RkkkkkkkkkkR..',
+      '.GRRRRRRRRRRRRG.',
+      '.GSSSSSSSSSSSSG.',
+      '.GS..........SG.',
+      '..S..........S..',
+      '.SSS........SSS.'],
     orfeo: [
       '.....oooooo.....',
       '....oooooooo....',
