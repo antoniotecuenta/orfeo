@@ -306,6 +306,33 @@ h1 i{color:var(--ember);font-style:normal}
 .lmeta{font-family:'VT323',monospace;font-size:19px;letter-spacing:0;text-transform:none}
 .texto{background:#f4ecdb;color:#1d1626;border:4px solid #1d1626;box-shadow:0 0 0 4px #f4ecdb,0 0 0 7px #6b6185;border-radius:4px;padding:22px 18px 8px;margin:8px}
 .acciones{border-top:0}
+
+/* códice, nota del canto y nueva temporada */
+.codice{display:grid;gap:10px}
+.ficha{border:2px solid #3b3552;background:#1b1829;padding:10px 12px;border-radius:2px;position:relative}
+.ficha .fc{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--faint)}
+.ficha h4{font-family:'VT323',monospace;font-size:28px;font-weight:400;color:var(--gold);line-height:1;margin:6px 0 6px}
+.ficha p{font-family:'VT323',monospace;font-size:20px;line-height:1.15;color:var(--paper)}
+.ficha.bloq{border-style:dashed;background:transparent}
+.ficha.bloq h4{color:var(--faint)}
+.ficha.bloq p{color:var(--faint)}
+.ficha .nuevo{position:absolute;top:8px;right:8px;font-family:'Press Start 2P',monospace;font-size:7px;background:var(--ember);color:#fff;padding:3px 5px}
+.nota-fin{text-align:left;background:#1b1829;border:2px solid #3b3552;padding:12px 14px;margin:0 6px 12px;max-height:38dvh;overflow-y:auto}
+.nota-fin .px{color:var(--gold);font-size:8px;display:block;margin-bottom:6px}
+.nota-fin p{font-family:'VT323',monospace;font-size:21px;line-height:1.15;color:var(--paper)}
+.setup{align-items:center!important;z-index:35}
+.spanel{max-height:92dvh;overflow-y:auto}
+.spanel h3{margin:6px 0 4px}
+.s-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}
+.s-op{text-align:left;padding:10px;border:2px solid #3b3552;background:#1b1829;border-radius:2px;display:block;cursor:pointer}
+.s-op b{display:block;font-family:'Press Start 2P',monospace;font-size:9px;font-weight:400;line-height:1.5;color:var(--paper)}
+.s-op span{font-family:'VT323',monospace;font-size:20px;color:var(--dim)}
+.s-op.on{border-color:var(--gold)}
+.s-op.on b{color:var(--gold)}
+.s-op input{width:84px;background:#0d0b14;border:1px solid #3b3552;padding:2px 6px;font-family:'VT323',monospace;font-size:20px;color:var(--paper)}
+#s-proy{width:100%;background:#1b1829;border:2px solid #3b3552;padding:8px 10px;font-family:'VT323',monospace;font-size:22px;margin-top:6px}
+.s-vista{margin:12px 0 14px;color:var(--dim)}
+.s-vista b{color:var(--gold);font-weight:400}
 </style>
 </head>
 <body>
@@ -368,6 +395,7 @@ h1 i{color:var(--ember);font-style:normal}
       <div class="d-mas" id="d-mas"></div>
     </div>
     <div class="c-fin" id="c-fin" hidden>
+      <div class="nota-fin" id="c-nota"></div>
       <div class="rv-b" id="c-botones"></div>
       <p class="firma mono" id="c-firma"></p>
     </div>
@@ -402,6 +430,7 @@ h1 i{color:var(--ember);font-style:normal}
 <div class="capa menu" id="menu"><div class="mpanel">
   <div class="mtabs" role="tablist">
     <button type="button" class="mt on" data-t="premios">Premios</button>
+    <button type="button" class="mt" data-t="codice">Códice</button>
     <button type="button" class="mt" data-t="textos">Bitácora</button>
     <button type="button" class="mt" data-t="ajustes">Ajustes</button>
     <button type="button" class="mcerrar" id="menu-x" aria-label="Cerrar">✕</button>
@@ -411,16 +440,35 @@ h1 i{color:var(--ember);font-style:normal}
     <div id="libro" hidden></div>
     <div class="ofrendas" id="ofrendas"></div>
   </div>
+  <div class="mt-c" data-c="codice" hidden>
+    <p class="vt msub">Personajes, lugares y mitos del canto. Cada zona que abres revela fichas nuevas · <span id="c-cuenta"></span></p>
+    <div class="codice" id="codice"></div>
+  </div>
   <div class="mt-c" data-c="textos" hidden>
     <p class="vt msub">Todo lo que escribiste sin mirar atrás · <span id="cuantas"></span></p>
     <div id="lista"></div>
   </div>
   <div class="mt-c" data-c="ajustes" hidden>
-    <div class="ajuste"><span>Modo de prueba: las zonas se abren con 20 veces menos palabras</span><button type="button" class="switch" id="prueba" aria-label="Modo de prueba"></button></div>
+    <div class="ajuste"><span>Meta de la temporada: <b id="meta-v" style="color:var(--gold);font-weight:400"></b></span><button type="button" class="pxbtn mini" id="meta-b">Cambiar</button></div>
     <div class="ajuste"><span>Sonidos</span><button type="button" class="switch" id="sonido" aria-label="Sonidos"></button></div>
     <div class="ajuste"><span>Empezar la temporada de cero (tus textos no se borran)</span><button type="button" class="pxbtn mini peligro" id="reiniciar">Reiniciar</button></div>
     <div class="ajuste"><span>Cuenta y sincronización</span><button class="pxbtn mini" id="estado">Guardado aquí</button></div>
   </div>
+</div></div>
+<div class="capa setup" id="setup"><div class="panel spanel">
+  <div class="px" style="color:var(--dim)" id="s-sup">Nueva temporada</div>
+  <h3 id="s-titulo"></h3>
+  <p class="sub">¿Qué vas a escribir en este descenso? Las zonas se reparten hasta tu meta.</p>
+  <div class="s-ops" id="s-ops">
+    <button type="button" class="s-op" data-m="2000"><b>Un cuento</b><span>2.000 palabras</span></button>
+    <button type="button" class="s-op" data-m="20000"><b>Novela corta</b><span>20.000 palabras</span></button>
+    <button type="button" class="s-op" data-m="50000"><b>Una novela</b><span>50.000 palabras</span></button>
+    <label class="s-op s-otro"><b>Otra meta</b><span><input id="s-num" type="number" inputmode="numeric" min="50" max="500000" placeholder="10000"> palabras</span></label>
+  </div>
+  <label class="px" for="s-proy">Nombre del proyecto (opcional)</label>
+  <input id="s-proy" maxlength="60" placeholder="El cuento de la ruta 48">
+  <p class="sub s-vista" id="s-vista"></p>
+  <div class="btns"><button type="button" class="btn pri" id="s-ok">Comenzar el descenso</button><button type="button" class="btn" id="s-no" hidden>Cancelar</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 <div class="capa revelar" id="revelar"><div class="rv">
@@ -715,13 +763,16 @@ const rom=i=>ROM[i]||String(i+1);
 const RANGOS=[[0,'Copista'],[1,'Escriba'],[3,'Cronista'],[6,'Autor']];
 const rango=()=>{const h=(S.hechas||[]).length;let r=RANGOS[0][1];for(const [n,t] of RANGOS)if(h>=n)r=t;return r};
 // una temporada nueva nace con mod 0: si otro dispositivo ya tiene progreso, gana el de la nube
-function nuevaTemp(prev){const now=Date.now();return{id:P.id,clave:P.id+'@'+now,inicio:now,anunciadas:0,visto:0,u0:0,leidas:[],ofrendas:prev?prev.ofrendas||{}:{},prueba:prev?!!prev.prueba:false,mod:prev?now:0}}
+function nuevaTemp(prev){const now=Date.now();return{id:P.id,clave:P.id+'@'+now,inicio:now,anunciadas:0,visto:0,u0:0,piso:0,leidas:[],codiceVisto:[],ofrendas:prev?prev.ofrendas||{}:{},mod:prev?now:0}}
 function asegurarTemp(){if(P&&(!S.temporada||S.temporada.id!==P.id))S.temporada=nuevaTemp()}
 const T=()=>P&&S.temporada&&S.temporada.id===P.id?S.temporada:null;
 const NZ=()=>P.zonas.length;
-const umbral=i=>{const u=P.zonas[i].u;return T()&&T().prueba?Math.max(5,Math.round(u/20)):u};
+// las zonas se reparten hasta la meta que tú pones, con la curva del paquete (cada vez más espaciadas)
+const metaBase=()=>P.zonas[P.zonas.length-1].u;
+function umbrales(m){m=m||(T()&&T().meta)||metaBase();let prev=0;return P.zonas.map(z=>{const u=Math.max(prev+1,Math.round(m*z.u/metaBase()));prev=u;return u})}
+const umbral=i=>umbrales()[i];
 const palabrasTemp=()=>{const t=T();return t?vivas().filter(s=>s.temp===t.clave&&s.cerrada).reduce((n,s)=>n+(s.palabras||0),0):0};
-function abiertasCon(w){let n=0;while(n<NZ()&&w>=umbral(n))n++;return n}
+function abiertasCon(w){const us=umbrales();let n=0;while(n<NZ()&&w>=us[n])n++;const t=T();return Math.max(n,t&&t.piso||0)}
 const abiertas=()=>abiertasCon(palabrasTemp());
 const porLeer=()=>{const t=T(),n=abiertas();let k=0;for(let i=0;i<n;i++)if(!t.leidas.includes(i))k++;return k};
 function tocarTemp(){const t=T();if(t){t.mod=Date.now();guardar()}}
@@ -890,11 +941,13 @@ function pintarHud(){
   $('h-zona').textContent=n>=NZ()?'Completo':'Zona '+rom(n)+'/'+rom(NZ()-1);
   $('h-xp').style.width=Math.round(avance(w,n)*100)+'%';
   $('h-faltan').innerHTML=(n<NZ()?`Orfeo necesita <b>${nf(umbral(n)-w)}</b> palabras para llegar a <b>${esc(P.zonas[n].n)}</b>`:`<b>${nf(w)}</b> palabras · recorriste el descenso`)
-    +(k?`<br><span style="color:var(--ember)">${k} ${k===1?'canto':'cantos'} sin escuchar: toca el "!" en el mapa</span>`:'');
+    +(k?`<br><span style="color:var(--ember)">${k} ${k===1?'canto':'cantos'} sin escuchar: toca el "!" en el mapa</span>`:'')
+    +(!k&&fichasNuevas()?`<br><span style="color:var(--ember)">${fichasNuevas()} ${fichasNuevas()===1?'ficha nueva':'fichas nuevas'} en el Códice (menú)</span>`:'');
 }
 // vuelve al mundo: si hay zonas nuevas, la niebla se abre y Orfeo camina hasta donde llegaste
 function entrarMundo(){
   const t=T();if(!t||vista!=='inicio')return;
+  if(!t.meta&&!activa())setTimeout(()=>pedirMeta(false),400);
   const cv=$('mundo');if(cv.height!==MH()*PX){cv.width=MW*PX;cv.height=MH()*PX}
   pintarHud();
   const va=animarSiToca(),y=(va?nodo(Math.max(0,Math.min(NZ()-1,anim.desde))).y:posHeroe(t.u0||0).y);
@@ -909,12 +962,12 @@ function pintarMapa(){
     const ses=vivas().filter(s=>s.temp===t.clave&&s.cerrada),dias=new Set(ses.map(s=>new Date(s.inicio).toDateString())).size;
     lb.innerHTML=`<div class="px" style="color:var(--gold)">Libro de temporada</div><h2 style="margin-top:8px">${esc(P.titulo)}</h2>
       <div class="grande">${nf(w)} palabras</div>
-      <dl><dt>Sesiones</dt><dd>${ses.length}</dd><dt>Días</dt><dd>${dias}</dd><dt>Desde</dt><dd>${new Date(t.inicio).toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})}</dd><dt>Rango</dt><dd>${rango()}</dd></dl>`;
+      <dl><dt>Sesiones</dt><dd>${ses.length}</dd><dt>Días</dt><dd>${dias}</dd><dt>Desde</dt><dd>${new Date(t.inicio).toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})}</dd><dt>Rango</dt><dd>${rango()}</dd>${t.proyecto?`<dt>Proyecto</dt><dd>${esc(t.proyecto)}</dd>`:''}</dl>`;
   }
   if(!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.of!=null))
   {$('ofrendas').innerHTML=P.zonas.map((z,i)=>`<label class="of ${i<n?'ganada':''}"><canvas width="40" height="40" data-spr="${i}"></canvas><span><span class="ofz">${rom(i)} · ${i<=n?esc(z.n):'???'}${i<n?'<em>obtenido</em>':''}</span><input id="of-${i}" data-of="${i}" maxlength="80" placeholder="${i<n?'Ya la ganaste':'Escribe tu premio…'}" value="${esc(t.ofrendas[i]||'')}"></span></label>`).join('');
     for(const c of $('ofrendas').querySelectorAll('canvas')){const i=+c.dataset.spr;sprite(c.getContext('2d'),P.zonas[i].s,20,38,2,i>n)}}
-  $('prueba').classList.toggle('on',!!t.prueba);
+  $('meta-v').textContent=nf(t.meta||metaBase())+' palabras'+(t.proyecto?' · '+t.proyecto:'');
   $('sonido').classList.toggle('on',S.sonido!==false);
 }
 $('mundo').addEventListener('click',e=>{
@@ -926,14 +979,60 @@ $('mundo').addEventListener('click',e=>{
   const q=posHeroe(t.u0||0);if(Math.hypot(x-q.x,y-q.y+16)<18){SFX.toque();toast(n<NZ()?`Orfeo sigue bajando · faltan ${nf(umbral(n)-palabrasTemp())} palabras`:'Orfeo recorrió todo el descenso')}
 });
 $('ofrendas').onchange=e=>{const x=e.target.closest('[data-of]');if(!x)return;const t=T();const v=x.value.trim();if(v)t.ofrendas[x.dataset.of]=v;else delete t.ofrendas[x.dataset.of];tocarTemp()};
-$('prueba').onclick=()=>{const t=T();t.prueba=!t.prueba;const n=abiertas();t.anunciadas=n;t.visto=Math.min(t.visto||0,n);t.u0=Math.min(t.u0||0,progreso());tocarTemp();renderInicio();entrarMundo()};
 $('sonido').onclick=()=>{S.sonido=S.sonido===false;guardarLocal();$('sonido').classList.toggle('on',S.sonido!==false);SFX.toque()};
 $('reiniciar').onclick=async()=>{const r=await mensaje(`<h3>¿Reiniciar la temporada?</h3><p class="sub">La niebla vuelve a cubrir todo el mapa y Orfeo vuelve a la superficie. Tus textos y tus ofrendas no se borran.</p>`,[['no','Cancelar'],['si','Reiniciar','peligro']]);
   if(r==='si'){S.temporada=nuevaTemp(T());S.temporada.mod=Date.now();guardar();renderInicio();entrarMundo();toast('Vuelves a la superficie.')}};
 
+/* ---------- nueva temporada: ¿qué vas a escribir? ---------- */
+let metaSel=0;
+function pedirMeta(editar){
+  const t=T();if(!t||$('setup').classList.contains('on'))return;
+  metaSel=t.meta||0;
+  $('s-sup').textContent=editar?'Cambiar la meta':'Nueva temporada';
+  $('s-titulo').textContent=P.titulo;
+  $('s-proy').value=t.proyecto||'';
+  $('s-num').value=metaSel&&![2000,20000,50000].includes(metaSel)?metaSel:'';
+  $('s-ok').textContent=editar?'Guardar':'Comenzar el descenso';$('s-no').hidden=!editar;
+  pintarSetup();$('menu').classList.remove('on');$('setup').classList.add('on');
+}
+function pintarSetup(){
+  const num=parseInt($('s-num').value,10);if($('s-num').value&&num>=50)metaSel=num;
+  for(const b of document.querySelectorAll('.s-op'))b.classList.toggle('on',b.dataset.m?+b.dataset.m===metaSel:!!$('s-num').value&&metaSel===num);
+  const ok=metaSel>=50;$('s-ok').disabled=!ok;
+  if(!ok){$('s-vista').textContent='Elige una meta para ver cómo se reparte el descenso.';return}
+  const us=umbrales(metaSel),cum=(P.cumbre||NZ())-1;
+  $('s-vista').innerHTML=`La primera zona llega a las <b>${nf(us[0])}</b> palabras, ${esc(P.zonas[cum].n)} a las <b>${nf(us[cum])}</b> y el final a las <b>${nf(us[NZ()-1])}</b>.`;
+}
+$('s-ops').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;SFX.toque();metaSel=+b.dataset.m;$('s-num').value='';pintarSetup()});
+$('s-num').addEventListener('input',pintarSetup);
+$('s-num').addEventListener('focus',()=>{if($('s-num').value)pintarSetup()});
+$('s-no').onclick=()=>{$('setup').classList.remove('on')};
+$('s-ok').onclick=()=>{
+  const t=T();if(!t||metaSel<50)return;
+  // lo ya ganado no se pierde: las zonas abiertas quedan abiertas
+  if(t.meta)t.piso=Math.max(t.piso||0,abiertas());
+  t.meta=metaSel;t.proyecto=$('s-proy').value.trim();
+  t.mod=Date.now();guardar();$('setup').classList.remove('on');SFX.zona();
+  renderInicio();entrarMundo();toast(`Meta: ${nf(t.meta)} palabras${t.proyecto?' · '+t.proyecto:''}`);
+};
+$('meta-b').onclick=()=>{SFX.toque();pedirMeta(true)};
+
+/* ---------- códice ---------- */
+const fichasAbiertas=()=>{const n=abiertas();return (P.codice||[]).filter(f=>f.z<n)};
+const fichasNuevas=()=>{const t=T(),v=t.codiceVisto||[];return fichasAbiertas().filter(f=>!v.includes(f.n)).length};
+function pintarCodice(){
+  const t=T(),n=abiertas(),v=t.codiceVisto||[],L=P.codice||[];
+  $('c-cuenta').textContent=`${fichasAbiertas().length} de ${L.length}`;
+  $('codice').innerHTML=L.map(f=>f.z<n
+    ?`<div class="ficha">${v.includes(f.n)?'':'<span class="nuevo">Nuevo</span>'}<div class="fc">${esc(f.c)} · zona ${rom(f.z)}</div><h4>${esc(f.n)}</h4><p>${esc(f.t)}</p></div>`
+    :`<div class="ficha bloq"><div class="fc">${esc(f.c)}</div><h4>???</h4><p>Se revela en la zona ${rom(f.z)}.</p></div>`).join('');
+  // al verlas, dejan de ser nuevas
+  t.codiceVisto=[...new Set([...v,...fichasAbiertas().map(f=>f.n)])];tocarTemp();
+}
+
 /* ---------- menú de pausa ---------- */
 function abrirMenu(tab){SFX.toque();pintarMapa();pestana(tab||'premios');$('menu').classList.add('on')}
-function pestana(t){for(const b of document.querySelectorAll('.mt'))b.classList.toggle('on',b.dataset.t===t);for(const c of document.querySelectorAll('.mt-c'))c.hidden=c.dataset.c!==t}
+function pestana(t){for(const b of document.querySelectorAll('.mt'))b.classList.toggle('on',b.dataset.t===t);for(const c of document.querySelectorAll('.mt-c'))c.hidden=c.dataset.c!==t;if(t==='codice')pintarCodice()}
 $('menu-b').onclick=()=>abrirMenu();
 $('menu-x').onclick=()=>{SFX.toque();$('menu').classList.remove('on')};
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')$('menu').classList.remove('on');const b=e.target.closest('.mt');if(b){SFX.toque();pestana(b.dataset.t)}});
@@ -989,13 +1088,16 @@ function avanzar(){
   },26);
 }
 function finCanto(){
-  const n=abiertas(),i=CT.i;
+  const n=abiertas(),i=CT.i,z=P.zonas[i],fz=(P.codice||[]).filter(f=>f.z===i).length;
   $('dialogo').hidden=true;$('c-fin').hidden=false;
+  $('c-nota').hidden=!z.nota;$('c-nota').innerHTML=z.nota?`<span class="px">Lo que acabas de escuchar</span><p>${esc(z.nota)}</p>`:'';
   $('c-botones').innerHTML=(i+1<n?`<button type="button" class="pxbtn pri" data-c="sig">Siguiente canto</button>`:'')
-    +`<button type="button" class="pxbtn ${i+1<n?'':'pri'}" data-c="mapa">Volver al mapa</button><button type="button" class="pxbtn" data-c="otra">Otra vez</button>`;
+    +`<button type="button" class="pxbtn ${i+1<n?'':'pri'}" data-c="mapa">Volver al mapa</button>`
+    +(fz?`<button type="button" class="pxbtn" data-c="codice">Códice · ${fz}</button>`:'')
+    +`<button type="button" class="pxbtn" data-c="otra">Otra vez</button>`;
 }
 $('c-botones').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;e.stopPropagation();SFX.toque();
-  if(b.dataset.c==='sig')abrirCanto(CT.i+1);else if(b.dataset.c==='otra')abrirCanto(CT.i);else{mostrar('inicio');renderInicio();entrarMundo()}};
+  if(b.dataset.c==='sig')abrirCanto(CT.i+1);else if(b.dataset.c==='otra')abrirCanto(CT.i);else{mostrar('inicio');renderInicio();entrarMundo();if(b.dataset.c==='codice')abrirMenu('codice')}};
 // tocar en cualquier parte, deslizar hacia arriba o usar el teclado: siguiente frase
 $('v-canto').addEventListener('click',e=>{if(e.target.closest('button,a')||!$('c-fin').hidden)return;avanzar()});
 let toqueY=null;

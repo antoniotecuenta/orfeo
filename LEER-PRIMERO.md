@@ -14,11 +14,12 @@ Web: https://antoniotecuenta.github.io/orfeo/
 
 ## Temporadas
 
-La pantalla de inicio es el juego: un mapa en 16 bits con niebla y el botón para escribir. Las palabras de las sesiones que cierras despejan zonas, y Orfeo camina hasta donde llegaste. Cada zona abre un canto de una obra clásica, contado como diálogo frase por frase. Los cantos se escuchan solo al terminar de escribir, nunca durante la sesión. La primera temporada es *El descenso de Orfeo* (Virgilio, *Geórgicas* IV, trad. de Eugenio de Ochoa, dominio público): 9 zonas hasta las 10.000 palabras.
+La pantalla de inicio es el juego: un mapa en 16 bits con niebla y el botón para escribir. Las palabras de las sesiones que cierras despejan zonas, y Orfeo camina hasta donde llegaste. Cada zona abre un canto de una obra clásica, contado como diálogo frase por frase. Los cantos se escuchan solo al terminar de escribir, nunca durante la sesión. La primera temporada es *El descenso de Orfeo* (Virgilio, *Geórgicas* IV, trad. de Eugenio de Ochoa, dominio público): 9 zonas hasta la meta que elijas.
 
 - Cada temporada es un archivo (`temporada-orfeo.js`) con el texto, los nombres de las zonas y las palabras que abre cada una.
 - En el mapa anotas tus ofrendas, es decir, lo que te das al abrir cada zona.
-- El modo de prueba abre las zonas con 20 veces menos palabras.
+- Al empezar una temporada eliges la meta (un cuento de 2.000, una novela de 50.000 u otra cifra). Las 9 zonas se reparten hasta esa meta, cada vez más espaciadas. Si cambias la meta a mitad de camino, las zonas ya abiertas siguen abiertas.
+- Cada canto termina con una nota que explica lo que pasó, y cada zona desbloquea fichas en el Códice (personajes, lugares y mitos).
 - Al completar temporadas subes de rango: copista, escriba, cronista y autor.
 
 ## Nube

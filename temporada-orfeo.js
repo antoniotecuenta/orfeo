@@ -1,7 +1,7 @@
 // Paquete de temporada: El descenso de Orfeo.
 // Texto: Virgilio, Geórgicas, libro IV, trad. de Eugenio de Ochoa (dominio público).
 // Transcripción tomada de Wikisource (CC BY-SA 4.0).
-// Cada zona se abre al llegar a su número de palabras (u) dentro de la temporada.
+// Cada zona se abre a una proporción de la meta: u indica la forma de la curva (la última zona = la meta).
 window.ORFEO_TEMPORADA = {
   id: 'descenso-de-orfeo',
   titulo: 'El descenso de Orfeo',
@@ -11,6 +11,35 @@ window.ORFEO_TEMPORADA = {
   fuente: 'https://es.wikisource.org/wiki/Ge%C3%B3rgicas_(trad._Ochoa):_Libro_IV',
   entrada: 'Habla Proteo, el adivino del mar, al pastor Aristeo, que ha perdido sus abejas y quiere saber por qué.',
   cumbre: 7,
+  // Códice: fichas que se desbloquean al abrir la zona "z" (0 = primera)
+  codice: [
+    { z:0, n:'Proteo', c:'Personaje', t:'Dios marino, anciano, pastor de las focas de Neptuno. Conoce el pasado, el presente y el futuro, pero solo habla si lo atrapan, y para escapar cambia de forma: fuego, fiera, agua. De él viene la palabra «proteico».' },
+    { z:0, n:'Aristeo', c:'Personaje', t:'Pastor y apicultor, hijo de Apolo y de la ninfa Cirene. Perseguía a Eurídice cuando ella pisó la serpiente. Por eso las ninfas, compañeras de ella, le mataron las abejas. Toda esta historia es la respuesta a su pregunta.' },
+    { z:0, n:'Eurídice', c:'Personaje', t:'Ninfa, esposa de Orfeo. En Virgilio muere huyendo de Aristeo; en las Metamorfosis de Ovidio, paseando por un prado poco después de la boda. Casi no habla en el mito: su voz aparece una sola vez.' },
+    { z:0, n:'Dríadas', c:'Criaturas', t:'Ninfas de los bosques y los árboles. Eran las compañeras de Eurídice, y su llanto llena los montes cuando ella muere.' },
+    { z:1, n:'Orfeo', c:'Personaje', t:'Poeta y músico de Tracia, hijo de la musa Calíope. Su lira amansaba a las fieras y hacía caminar a los árboles y las piedras. Es el único mortal que baja al inframundo armado solo con una canción.' },
+    { z:1, n:'Ténaro', c:'Lugar', t:'Cabo en el extremo sur del Peloponeso (hoy cabo Matapán). Los griegos creían que allí, en una cueva, había una entrada al mundo de los muertos.' },
+    { z:1, n:'Dite', c:'Dios', t:'Nombre romano del señor de los muertos (Dis Pater), el Hades griego o Plutón. Por extensión, también su reino.' },
+    { z:2, n:'Érebo', c:'Lugar', t:'La oscuridad primordial, hija del Caos. En la poesía nombra la región más profunda y negra del inframundo.' },
+    { z:2, n:'Cocito', c:'Lugar', t:'El río de los lamentos, uno de los ríos del inframundo. Su nombre en griego tiene que ver con gemir.' },
+    { z:2, n:'Estigia', c:'Lugar', t:'La laguna o río que rodea el inframundo; Virgilio dice que lo encierra nueve veces. Los dioses juraban por sus aguas, y ese era el juramento que no se podía romper.' },
+    { z:3, n:'Cerbero', c:'Criatura', t:'El perro de tres cabezas que guarda la puerta del inframundo. Deja entrar a todos, pero no deja salir a nadie.' },
+    { z:3, n:'Euménides', c:'Criaturas', t:'Las Furias o Erinias, que persiguen los crímenes de sangre; tienen serpientes por cabellos. «Euménides» significa «las benévolas»: se las llamaba así para no nombrarlas.' },
+    { z:3, n:'Ixión', c:'Personaje', t:'Rey que intentó seducir a Hera, la esposa de Zeus. Como castigo quedó atado a una rueda ardiente que gira para siempre. Que esa rueda se detenga muestra hasta dónde llega el canto de Orfeo.' },
+    { z:3, n:'Leteo', c:'Lugar', t:'El río del olvido. Las almas que beben de él olvidan su vida anterior.' },
+    { z:4, n:'Proserpina', c:'Diosa', t:'La Perséfone griega, reina del inframundo, raptada por Hades. Es ella quien le devuelve a Eurídice y quien pone la condición: no mirar atrás.' },
+    { z:4, n:'No mirar atrás', c:'Mito', t:'La prohibición de volverse a mirar aparece en muchas tradiciones, como en la mujer de Lot en la Biblia. Casi siempre se rompe, y casi siempre se paga.' },
+    { z:5, n:'Averno', c:'Lugar', t:'Lago volcánico cerca de Nápoles, tan tóxico que se decía que los pájaros caían al sobrevolarlo. Los romanos lo tenían por entrada al inframundo, y su nombre pasó a significar el infierno.' },
+    { z:6, n:'Caronte', c:'Personaje', t:'El barquero que cruza a las almas en su barca, a cambio de una moneda. Virgilio lo llama «el barquero del Orco». A Orfeo no lo deja volver a pasar.' },
+    { z:6, n:'Orco', c:'Dios', t:'Otro nombre romano del dios de la muerte y de su reino. De ahí viene la palabra «ogro».' },
+    { z:7, n:'Estrimón', c:'Lugar', t:'Río de Tracia, la tierra de Orfeo (hoy el Struma, entre Bulgaria y Grecia).' },
+    { z:7, n:'Filomela', c:'Mito', t:'Princesa ateniense que, según el mito, fue convertida en ruiseñor. Por eso en la poesía el ruiseñor es el ave del lamento.' },
+    { z:8, n:'Cicones', c:'Pueblo', t:'Pueblo de Tracia. Sus mujeres, entregadas a los ritos de Baco, despedazan a Orfeo porque él desprecia a todas después de Eurídice.' },
+    { z:8, n:'Baco', c:'Dios', t:'El Dioniso griego, dios del vino y del éxtasis. Sus ritos nocturnos, las orgías, eran celebraciones religiosas de trance y delirio.' },
+    { z:8, n:'Hebro', c:'Lugar', t:'Río de Tracia (hoy Maritsa o Évros). Según el mito, la cabeza de Orfeo bajó por él cantando hasta el mar y llegó a la isla de Lesbos, tierra de poetas.' },
+    { z:8, n:'El norte helado', c:'Lugar', t:'El Tanais es el río Don; los montes Rifeos, unas montañas míticas en el extremo norte del mundo. Para un romano eran el fin de la tierra habitable.' }
+  ],
+
   // Arte en 16 bits: cada letra es un color de "pal" y cada punto es transparente
   pal: { k:'#07060b', d:'#1b1829', s:'#3b3552', S:'#6b6185', l:'#8f86ad', g:'#d9bf86', G:'#f3dfa6', w:'#ebe3d3', W:'#ffffff',
          r:'#e9573f', R:'#8f2a1e', b:'#1f3d63', B:'#4f86b8', c:'#9fd0ee', n:'#2f5a3a', N:'#5f9a52', h:'#e0b38a', H:'#b07e57',
@@ -183,33 +212,33 @@ window.ORFEO_TEMPORADA = {
       'bbbBbbbbbbbbBbbb']
   }, // la zona hacia la que se camina: la luz crece a medida que te acercas
   zonas: [
-    { n: 'La ribera', s: 'ribera', u: 300, t: [
+    { n: 'La ribera', s: 'ribera', nota: 'Proteo empieza a revelarle a Aristeo la causa de su desgracia: Eurídice murió mordida por una serpiente mientras huía de él. Fíjate en el marco: todo el mito de Orfeo está contado dentro de otra historia, la de las abejas de Aristeo. El culpable está escuchando, igual que tú.', u: 300, t: [
       'Un poderoso numen ejerce contra ti sus iras; expiando estás un gran delito; el desventurado Orfeo te suscita, con anuencia de los hados, estos trabajos, aun no tan graves como mereces, y venga cruelmente en ti el rapto de su esposa. Cuando la desdichada virgen condenada a morir huía de ti precipitadamente por las márgenes de los ríos, no vio entre la alta hierba, a sus pies, la hidra horrible que guardaba aquellas riberas. Los coros fraternales de las Dríadas llenaron con sus clamores las cumbres de los montes, lloraron las sierras Rodopeas, el alto Pangeo, la marcial tierra de Reso, los Getas, el Hebro y la ateniense Oritia.'
     ]},
-    { n: 'Las bocas de Dite', s: 'puerta', u: 800, t: [
+    { n: 'Las bocas de Dite', s: 'puerta', nota: 'Orfeo canta su duelo, y con ese canto baja vivo al inframundo por el Ténaro. No lleva armas: su única fuerza es la música. Virgilio subraya que allá abajo los corazones «no saben ablandarse con humanos ruegos», y eso es justo lo que Orfeo va a intentar.', u: 800, t: [
       'Él, consolando con la cítara su amorosa pena, a ti, solo a ti, dulce esposa, cantaba en la solitaria playa al rayar el día, al caer la noche; así llegó hasta las gargantas del Ténaro y las profundas bocas de Dite, y penetró hasta los negros y pavorosos bosques donde están los manes y el tremendo rey, y aquellos corazones que no saben ablandarse con humanos ruegos.'
     ]},
-    { n: 'El Cocito', s: 'sombras', u: 1500, t: [
+    { n: 'El Cocito', s: 'sombras', nota: 'Las almas salen a escucharlo, tantas como pájaros que se refugian entre las hojas. La enumeración (madres, héroes, niños, doncellas) convierte a la multitud en personas. Virgilio volverá a usar esta misma comparación para describir a los muertos en la Eneida, libro VI.', u: 1500, t: [
       'Atraídas por sus cantos, iban saliendo de los abismos del Erebo las tenues sombras y los fantasmas de los muertos, tan numerosas como las aves que a bandadas se acogen entre las hojas de los árboles cuando la estrella de la tarde o la lluvia invernal las ahuyenta de los montes; madres, esposos, cuerpos exánimes de magnánimos héroes; niños, doncellas, mancebos arrojados en la hoguera funeral a la vista de sus padres, acudían así por entre el negro cieno y los disformes cañaverales del Cocito, retenidos y cercados por los nueve ramales en que se estancan las densas aguas de la odiosa laguna Estigia.'
     ]},
-    { n: 'El trifauce Cerbero', s: 'cerbero', u: 2400, t: [
+    { n: 'El trifauce Cerbero', s: 'cerbero', nota: 'El canto suspende el castigo eterno: el Cerbero se calla y la rueda de Ixión se detiene en el aire. Es el momento de mayor poder de Orfeo. El arte consigue lo que ningún héroe: parar el tiempo del infierno.', u: 2400, t: [
       'Pasmáronse hasta el mismo averno y los hondos abismos del Leteo y las Euménides, crinadas de cerúleas serpientes; cesó en sus ladridos el trifauce Cerbero y se paró en el aire la rueda de Ixión.'
     ]},
-    { n: 'El camino de vuelta', s: 'escalera', u: 3500, t: [
+    { n: 'El camino de vuelta', s: 'escalera', nota: 'Proserpina le devuelve a Eurídice con una condición: ella camina detrás y él no puede mirarla hasta salir. Virgilio llama «súbito frenesí» a lo que viene y lo juzga perdonable, si los muertos supieran perdonar. El narrador ya ha tomado partido por Orfeo.', u: 3500, t: [
       'Ya se volvía Orfeo, esquivados estos peligros, y ya su recobrada Eurídice se encaminaba con él a las terrenas auras, siguiendo sus pisadas (pues con esta condición se la había devuelto Proserpina), cuando se apoderó del incauto amante un súbito frenesí, muy perdonable en verdad si supieran perdonar los espíritus infernales.'
     ]},
-    { n: 'Los límites de la luz', s: 'luz', u: 4800, t: [
+    { n: 'Los límites de la luz', s: 'luz', nota: 'Casi en la luz, Orfeo mira. Virgilio no explica del todo por qué: amor, olvido, impaciencia. Esa ambigüedad es lo que ha mantenido vivo el mito durante dos mil años: cada lector pone su propia razón en ese gesto.', u: 4800, t: [
       'Parose ya casi en los mismos límites de la tierra, y olvidado, ¡ay!, del pacto y vencido del amor, miró a su Eurídice; con esto fueron perdidos todos sus afanes y quedaron rotos los tratos del cruel tirano. Tres veces retumbaron con fragor los lagos del averno.'
     ]},
-    { n: 'Eurídice', s: 'euridice', u: 6300, t: [
+    { n: 'Eurídice', s: 'euridice', nota: 'Eurídice habla por primera y única vez. No reprocha, lamenta: «ya no tuya». Se deshace como humo y el barquero ya no deja pasar a Orfeo. La segunda muerte duele más que la primera porque estuvo a punto de no ocurrir.', u: 6300, t: [
       'Y ella: “¿Qué delirio, Orfeo mío —exclamó—; qué delirio me ha perdido, infeliz, y te ha perdido a ti? Ya por segunda vez me arrastran al abismo los crueles hados; ya el sueño de la muerte cubre mis llorosos ojos. ¡Adiós, adiós!, las profundas tinieblas que me rodean me arrastran consigo, mientras que, ya no tuya, ¡ay!, tiendo en vano hacia ti las débiles palmas.”',
       'Dijo, y de pronto, cual leve humo impulsado por las auras, se desvaneció ante los ojos de su amante, que en vano pugnaba por asir la sombra fugitiva y decirle mil y mil cosas; no la volvió más a ver, ni el barquero del Orco consintió que otra vez pasase el mancebo la opuesta laguna.'
     ]},
-    { n: 'El Estrimón', s: 'pena', u: 8000, t: [
+    { n: 'El Estrimón', s: 'pena', nota: 'Siete meses de duelo junto al Estrimón. Orfeo todavía amansa tigres y mueve selvas, pero ya no puede cambiar nada. La comparación con el ruiseñor que llora a sus crías transforma su canto: ya no es poder, es lamento.', u: 8000, t: [
       '¿Qué hacer? ¿Adónde ir habiéndole sido por dos veces arrebatada su consorte? ¿Con qué llanto podría conmover a los dioses infernales, con qué palabras a los númenes celestes? En tanto Eurídice, yerta ya, iba bogando en la barca infernal por la laguna Estigia. Es fama que siete meses enteros pasó él llorando bajo una altísima peña a la margen del solitario Estrimón, y repitiendo sus desventuras en aquellas heladas cavernas, amansando a los tigres y arrastrando tras sí las selvas con sus cantos.',
       'No de otra suerte, la doliente Filomela lamenta entre las ramas de un álamo sus perdidos hijuelos, que, puesto en acecho, le robó del nido, implumes todavía, el despiadado labrador; llora ella toda la noche, y desde la rama en que se posa, repite sus lastimeros trinos, llenando los vecinos bosques con sus desoladas quejas.'
     ]},
-    { n: 'El Hebro', s: 'hebro', u: 10000, t: [
+    { n: 'El Hebro', s: 'hebro', nota: 'Orfeo rechaza todo amor nuevo y las mujeres de los Cicones lo despedazan en una fiesta de Baco. Su cabeza sigue llamando a Eurídice río abajo. Después, Proteo se hunde en el mar y la historia vuelve a Aristeo: con sacrificios a Orfeo y a Eurídice, nacen abejas nuevas. De la muerte sale vida, y el marco se cierra.', u: 10000, t: [
       'Así el mísero Orfeo: no hay ya amor, no hay ya himeneo que cautive su corazón; solo con su dolor recorría las heladas regiones hiperbóreas, el nevado Tanais y los campos del Rifeo, siempre cubiertos de escarchas, lamentando su arrebatada Eurídice y los vanos dones de Dite.',
       'Menospreciadas de él, por efecto de aquel tan grande amor, las mujeres de los Cicones despedazaron al mancebo en medio de los sacrificios de los dioses y de las nocturnas orgías de Baco y esparcieron sus miembros por los campos, y aun cuando ya el Hebro eagrio arrastraba entre sus ondas su cabeza, arrancada del alabastrino cuello, todavía su voz, todavía su helada lengua iba clamando con desfallecido aliento: ¡Oh Eurídice, oh mísera Eurídice!, y ¡Eurídice, Eurídice! repetían en toda su extensión las márgenes del río.'
     ]}
