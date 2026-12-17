@@ -529,7 +529,7 @@ function pintarAccion(){
   $('a-modo').hidden=!!a;
   if(a){$('a-ir').textContent='Continuar · '+fmtT(queda(a));$('a-min').textContent='Terminar';$('a-min').classList.add('peligro')}
   else{const t=T(),n=t?abiertas():0;$('a-ir').textContent=!t?'Escribir':n>=NZ()?'Escribir':n?'Seguir bajando':'Bajar al Hades';
-    $('a-min').textContent=durSel+' min';$('a-min').classList.remove('peligro');$('a-modo').textContent=S.hilo?'Visión':'A ciegas'}
+    $('a-min').textContent=durSel+' min';$('a-min').classList.remove('peligro');$('a-modo').textContent={frase:'Por frase',palabra:'Por palabra',vision:'Visión'}[modoEsc()]}
 }
 $('a-ir').onclick=()=>{SFX.toque();const a=activa();if(a)return abrirEscritura(a);S.dur=durSel;empezar(durSel)};
 $('a-min').onclick=async()=>{
@@ -539,9 +539,12 @@ $('a-min').onclick=async()=>{
   if(r==='si'){reanudar(a);cur=a;terminar()}};
 $('a-modo').onclick=async()=>{SFX.toque();
   const r=await mensaje(`<h3>Modo de escritura</h3><p class="sub">Cómo desaparece lo que escribes mientras escribes.</p>
-    <div class="modos" style="margin-bottom:10px"><button type="button" class="modo ${S.hilo?'':'on'}" data-r="0"><b>A ciegas</b><span>Cada palabra desaparece al escribirla.</span></button>
-    <button type="button" class="modo ${S.hilo?'on':''}" data-r="3"><b>Visión Limitada</b><span>Ves tus últimas líneas, pero solo escribes hacia adelante.</span></button></div>`,[['ok','Listo']]);
-  if(r==='0'||r==='3'){S.hilo=+r;guardarLocal();pintarAccion()}};
+    <div class="modos" style="margin-bottom:10px"><button type="button" class="modo ${modoEsc()==='frase'?'on':''}" data-r="frase"><b>Por frase</b><span>Ves la oración que estás escribiendo; desaparece al cerrarla con punto.</span></button>
+    <button type="button" class="modo ${modoEsc()==='palabra'?'on':''}" data-r="palabra"><b>Por palabra</b><span>Cada palabra desaparece al escribirla.</span></button>
+    <button type="button" class="modo ${modoEsc()==='vision'?'on':''}" data-r="vision"><b>Visión Limitada</b><span>Ves tus últimas líneas, pero solo escribes hacia adelante.</span></button></div>`,[['ok','Listo']]);
+  if(['frase','palabra','vision'].includes(r)){S.modo=r;S.hilo=r==='vision'?3:0;guardarLocal();pintarAccion()}};
+// modo de escritura: por frase es el de siempre y el predeterminado
+function modoEsc(){return S.modo||(S.hilo?'vision':'frase')}
 
 function renderInicio(){
   pintarAccion();pintarHud();pintarMapa();
@@ -551,7 +554,7 @@ function renderInicio(){
   $('cuantas').textContent=vs.length?vs.length:'';
   if(!vs.length){$('lista').innerHTML='<p class="vacio">Aún no hay nada. Tu primera sesión aparecerá aquí, sellada hasta que termine su tiempo.</p>';return}
   $('lista').innerHTML=vs.map(s=>{
-    const n=(s.frag||[]).length,meta=`${s.hilo?'visión limitada · ':''}${nf(s.palabras||0)} palabras · ${n} ${n===1?'frase':'frases'}`;
+    const n=(s.frag||[]).length,meta=`${s.hilo?'visión limitada · ':s.palabra?'por palabra · ':''}${nf(s.palabras||0)} palabras · ${n} ${n===1?'frase':'frases'}`;
     if(sellada(s))return `<button class="ses sellada" data-id="${s.id}"><div class="t">${CANDADO}${esc(tituloDe(s))}</div>
       <div class="m mono">${meta} · ${s.cerrada?`se abre en <b data-cd="${s.fin}">${fmtT(s.fin-Date.now())}</b>`:`en curso · quedan <b data-cd="${s.fin}">${fmtT(queda(s))}</b>`}</div></button>`;
     const prev=(s.frag||[]).slice(0,3).map(f=>f.t).join(' ');
@@ -576,7 +579,7 @@ let cur=null,reloj=null,pendP=false,lock=null,avisoT=null;
 const txt=$('txt');
 function empezar(min){
   const now=Date.now();
-  const s={id:nid(),titulo:'',inicio:now,dur:min,fin:now+min*60000,cerrada:false,frag:[],palabras:0,borrador:'',hilo:S.hilo||0,temp:T()?T().clave:null,mod:now};
+  const s={id:nid(),titulo:'',inicio:now,dur:min,fin:now+min*60000,cerrada:false,frag:[],palabras:0,borrador:'',hilo:modoEsc()==='vision'?3:0,palabra:modoEsc()==='palabra'?1:0,temp:T()?T().clave:null,mod:now};
   S.sesiones.unshift(s);guardar();abrirEscritura(s);
 }
 function abrirEscritura(s){
@@ -612,7 +615,7 @@ async function finTiempo(){
 }
 const ABR=/(?:^|[\s(¿¡"«])(?:sr|sra|srta|sres|dr|dra|lic|ing|arq|ud|uds|vd|etc|pág|págs|núm|art|cap|vol|ej|aprox|av|st|mr|mrs)\.$/i, INI=/(?:^|\s)[A-ZÁÉÍÓÚÑ]\.$/;
 function cortar(v){ // guarda las oraciones completas y devuelve lo que sobra
-  if(cur&&!cur.hilo)return cortarCiego(v);
+  if(cur&&cur.palabra)return cortarCiego(v);
   const vl=cur&&cur.hilo,re=/[.!?…]+["»”’')\]]*(?=\s)/g;let ini=0,m;
   while((m=re.exec(v))){
     const fin=m.index+m[0].length,cand=v.slice(ini,fin);
@@ -620,7 +623,7 @@ function cortar(v){ // guarda las oraciones completas y devuelve lo que sobra
     comprometer(cand);ini=fin;
   }
   const resto=v.slice(ini);
-  // A ciegas: solo el punto corta · Visión Limitada: también a las 30 palabras sin punto
+  // Por frase: solo el punto corta · Visión Limitada: también a las 30 palabras sin punto
   if(vl&&/\s$/.test(resto)&&contar(resto)>=LIMITE_VL){comprometer(resto);return ''}
   return resto;
 }
@@ -633,9 +636,9 @@ function ajustarAlto(){txt.style.height='auto';txt.style.height=txt.scrollHeight
 function medir(){const vv=window.visualViewport;document.documentElement.style.setProperty('--alto',(vv?vv.height:innerHeight)+'px');if(vista==='escribir')window.scrollTo(0,0)}
 if(window.visualViewport){visualViewport.addEventListener('resize',medir);visualViewport.addEventListener('scroll',medir)}
 window.addEventListener('resize',medir);
-const PISTA=['Cada palabra desaparece al terminarla · Enter: nuevo párrafo','Solo hacia adelante · puedes borrar la oración en curso, nada más · Enter: nuevo párrafo'];
-function inicioVisible(v){txt.placeholder=v?'Empieza por cualquier parte…':'';$('pista').textContent=PISTA[cur&&cur.hilo?1:0];$('pista').hidden=!v}
-// A ciegas: cada palabra se va al terminarla; la oración se arma oculta y se guarda al cerrar con punto
+const PISTA=['Cada oración desaparece al cerrarla con punto · Enter: nuevo párrafo','Solo hacia adelante · puedes borrar la oración en curso, nada más · Enter: nuevo párrafo','Cada palabra desaparece al terminarla · Enter: nuevo párrafo'];
+function inicioVisible(v){txt.placeholder=v?'Empieza por cualquier parte…':'';$('pista').textContent=PISTA[cur&&cur.hilo?1:cur&&cur.palabra?2:0];$('pista').hidden=!v}
+// Por palabra: cada palabra se va al terminarla; la oración se arma oculta y se guarda al cerrar con punto
 function cortarCiego(v){
   const t=v.split(/(\s+)/).filter(x=>x!=='');let resto='';
   if(t.length&&!/^\s+$/.test(t[t.length-1]))resto=t.pop();
