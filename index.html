@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Orfeo</title>
+<meta name="claude:search" content="Orfeo es una app de escritura libre en la que lo escrito desaparece y queda sellado hasta que acaba el reloj. Las palabras despejan la niebla de un mapa del inframundo y abren, zona por zona, el mito de Orfeo y Eurídice de las Geórgicas de Virgilio. Estética oscura y dorada, tipografía clásica.">
+
 <meta name="description" content="No mires atrás. Escribe sin releer.">
 <meta name="theme-color" content="#0f0d0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -131,6 +133,85 @@ h1 i{color:var(--ember);font-style:normal}
 .grande{font-family:var(--mono);font-size:30px;color:var(--gold);margin:6px 0 16px}
 .toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;transition:.35s;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:10px;z-index:30;font-size:15px;max-width:calc(100% - 32px);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- temporada ---------- */
+.temp{position:relative;overflow:hidden;cursor:pointer;display:block;width:100%;text-align:left}
+.temp::after{content:'';position:absolute;right:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,191,134,var(--luz,.08)) 0%,transparent 70%);pointer-events:none}
+.temp .mono{color:var(--gold)}
+.temp h2{margin-top:6px}
+.cuentas{display:flex;gap:6px;margin:12px 0 10px}
+.cuentas span{flex:1;height:4px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.cuentas span b{position:absolute;inset:0;width:var(--p,0%);background:var(--gold)}
+.cuentas span.nueva b{background:var(--ember);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{opacity:.45}}
+.faltan{color:var(--dim);font-size:15px}
+.faltan b{color:var(--paper);font-weight:400}
+.porleer{display:inline-block;margin-top:10px;color:var(--ember)}
+
+#v-mapa .wrap{padding-bottom:60px}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:4px}
+.mhead h2{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.05}
+.rango{color:var(--gold);text-align:right;white-space:nowrap}
+.mobra{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:19px;margin-bottom:18px}
+.ruta{position:relative;padding:26px 0 10px;margin-bottom:26px}
+.ruta::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--line),var(--line) 70%,transparent);transform:translateX(-.5px)}
+.boca{text-align:center;color:var(--faint);margin-bottom:22px;position:relative;background:var(--ink);width:max-content;margin-inline:auto;padding:0 10px}
+.nodo{position:relative;display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;gap:12px;min-height:84px;width:100%;text-align:left}
+.nodo .dot{grid-column:2;grid-row:1;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--faint);position:relative;z-index:1}
+.nodo .lab{grid-row:1;padding:4px 0}
+.nodo:nth-child(odd) .lab{grid-column:3}
+.nodo:nth-child(even) .lab{grid-column:1;text-align:right}
+.nodo .nom{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.1}
+.nodo .sub{color:var(--faint);margin-top:3px}
+.nodo.abierta .dot{border-color:var(--gold);color:var(--gold)}
+.nodo.abierta .nom{color:var(--paper)}
+.nodo.nueva .dot{border-color:var(--ember);color:var(--ember);box-shadow:0 0 0 0 rgba(233,87,63,.5);animation:pulso 2s infinite}
+.nodo.nueva .sub{color:var(--ember)}
+@keyframes pulso{70%{box-shadow:0 0 0 14px rgba(233,87,63,0)}}
+.nodo.niebla .lab{filter:blur(4px);opacity:.35}
+.nodo.niebla .dot{opacity:.45}
+.nodo.proxima .lab{filter:blur(.6px);opacity:.75}
+.nodo.proxima .dot{border-style:dashed;border-color:var(--dim);color:var(--dim)}
+.nodo.cumbre::before{content:'';position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(235,227,211,var(--luz,.05)) 0%,rgba(217,191,134,calc(var(--luz,.05)*.5)) 30%,transparent 70%);pointer-events:none}
+.nodo.cumbre .dot{border-color:rgba(235,227,211,.6);color:var(--paper)}
+.anillo{grid-column:2;grid-row:1;width:46px;height:46px;border-radius:50%;z-index:2;pointer-events:none;
+  background:conic-gradient(var(--gold) var(--p,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 21px,#000 22px);mask:radial-gradient(circle,transparent 21px,#000 22px)}
+.libro{border-color:var(--gold)}
+.libro .grande{margin:4px 0 10px}
+.libro dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;color:var(--dim);font-size:15px}
+.libro dt{font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding-top:2px}
+.ofrendas .of{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ofrendas .of span{font-family:var(--serif);font-size:18px;color:var(--faint);text-align:center}
+.ofrendas input{width:100%;background:transparent;border:0;outline:0;padding:8px 0;font-size:16px}
+.ofrendas input::placeholder{color:var(--faint);font-style:italic}
+.ofrendas .of.ganada span{color:var(--gold)}
+.ofrendas .of.ganada input{color:var(--gold)}
+.ajuste{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
+.switch{width:46px;height:26px;border-radius:999px;border:1px solid var(--line);position:relative;flex:none}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--faint);transition:.2s}
+.switch.on{background:var(--gold);border-color:var(--gold)}
+.switch.on::after{left:23px;background:var(--ink)}
+
+#v-canto .num{font-family:var(--serif);font-size:20px;color:var(--gold)}
+#v-canto h2{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.05;margin:2px 0 18px}
+.entrada{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:19px;margin-bottom:18px}
+.verso p{font-size:19px;line-height:1.75;margin-bottom:1.1em;text-wrap:pretty}
+.verso p:first-child::first-letter{font-family:var(--serif);font-size:3.2em;float:left;line-height:.85;padding:6px 8px 0 0;color:var(--gold)}
+.firma{color:var(--faint);margin-top:22px;line-height:1.7}
+.firma a{color:var(--dim)}
+.ganaste{margin-top:24px;padding:14px 16px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);font-family:var(--serif);font-size:20px}
+.ganaste small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.pasos{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+
+.rumbo{flex:none;color:var(--faint);padding:0 0 calc(14px + env(safe-area-inset-bottom));transition:color .6s}
+.rumbo.luz{color:var(--gold);animation:brilla 2.4s ease-in-out 2}
+@keyframes brilla{50%{text-shadow:0 0 14px rgba(217,191,134,.8)}}
+.revela .romano{font-family:var(--serif);font-size:64px;color:var(--gold);line-height:1;margin:6px 0 2px;animation:abrir 1.8s cubic-bezier(.2,.7,.2,1) both}
+.revela .zname{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1;margin-bottom:12px;animation:abrir 2.2s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes abrir{from{filter:blur(14px);opacity:0;letter-spacing:.3em}}
+@media (prefers-reduced-motion:reduce){.revela .romano,.revela .zname,.rumbo.luz,.nodo.nueva .dot,.cuentas span.nueva b{animation:none}}
 </style>
 </head>
 <body>
@@ -143,6 +224,8 @@ h1 i{color:var(--ember);font-style:normal}
       <div class="total mono" id="total"></div>
     </header>
     <p class="lema">No mires atrás.</p>
+
+    <button type="button" class="carta temp" id="temp" hidden></button>
 
     <div class="carta" id="nueva">
       <h2>Nueva sesión</h2>
@@ -189,6 +272,42 @@ h1 i{color:var(--ember);font-style:normal}
     </div>
     <div style="flex:1"></div>
     <div class="pista mono" id="pista"></div>
+    <div class="rumbo mono" id="rumbo" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===== Mapa de la temporada ===== -->
+<section id="v-mapa" class="vista">
+  <div class="wrap">
+    <button class="volver mono" data-ir="inicio">← Sesiones</button>
+    <div class="mhead"><h2 id="m-titulo"></h2><div class="rango mono" id="m-rango"></div></div>
+    <p class="mobra" id="m-obra"></p>
+    <div class="cuentas" id="m-cuentas"></div>
+    <p class="faltan" id="m-faltan"></p>
+    <div class="ruta" id="ruta"></div>
+    <div class="carta libro" id="libro" hidden></div>
+
+    <div class="seccion"><span class="mono">Tus ofrendas</span><span class="mono">una por zona</span></div>
+    <p class="faltan" style="margin:8px 0 6px">Lo que te vas a dar al abrir cada zona. Lo eliges tú: una película, un libro, una tarde libre.</p>
+    <div class="ofrendas" id="ofrendas"></div>
+
+    <div class="seccion" style="margin-top:30px"><span class="mono">Ajustes</span><span></span></div>
+    <div class="ajuste"><span>Modo de prueba: las zonas se abren con 20 veces menos palabras</span><button type="button" class="switch" id="prueba" aria-label="Modo de prueba"></button></div>
+    <div class="ajuste"><span>Empezar la temporada de cero (tus sesiones no se borran)</span><button type="button" class="btn peligro" id="reiniciar">Reiniciar</button></div>
+  </div>
+</section>
+
+<!-- ===== Lectura de una zona ===== -->
+<section id="v-canto" class="vista">
+  <div class="wrap">
+    <button class="volver mono" data-ir="mapa">← Mapa</button>
+    <div class="num" id="c-num"></div>
+    <h2 id="c-nombre"></h2>
+    <p class="entrada" id="c-entrada" hidden></p>
+    <div class="verso" id="c-texto"></div>
+    <div id="c-ofrenda"></div>
+    <p class="firma mono" id="c-firma"></p>
+    <div class="pasos"><button class="btn" id="c-ant">← Anterior</button><button class="btn" id="c-sig">Siguiente →</button></div>
   </div>
 </section>
 
@@ -221,6 +340,7 @@ h1 i{color:var(--ember);font-style:normal}
 
 <script src="config.js"></script>
 <script src="supabase.js"></script>
+<script src="temporada-orfeo.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='orfeo-v1', DUR=[5,10,15,20,30,45,60];
@@ -271,6 +391,7 @@ function pintarModos(){for(const b of document.querySelectorAll('.modo'))b.class
 $('modos').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;S.hilo=+b.dataset.h;pintarModos();guardarLocal()};
 
 function renderInicio(){
+  pintarTemp();
   const a=activa();
   $('nueva').hidden=!!a;$('encurso').hidden=!a;
   if(a)pintarCurso(a);
@@ -310,7 +431,7 @@ let cur=null,reloj=null,pendP=false,lock=null,avisoT=null;
 const txt=$('txt');
 function empezar(min){
   const now=Date.now();
-  const s={id:nid(),titulo:'',inicio:now,dur:min,fin:now+min*60000,cerrada:false,frag:[],palabras:0,borrador:'',hilo:S.hilo||0,mod:now};
+  const s={id:nid(),titulo:'',inicio:now,dur:min,fin:now+min*60000,cerrada:false,frag:[],palabras:0,borrador:'',hilo:S.hilo||0,temp:T()?T().clave:null,mod:now};
   S.sesiones.unshift(s);guardar();abrirEscritura(s);
 }
 function abrirEscritura(s){
@@ -330,6 +451,7 @@ function tick(){
   const r=cur.fin-Date.now();
   $('reloj').textContent=fmtT(r);$('reloj').classList.toggle('fin',r<60000);
   $('prog').style.width=Math.min(100,100*(1-r/(cur.dur*60000)))+'%';
+  pintarRumbo();
   if(r<=0&&!preguntando)finTiempo();
 }
 // al acabarse el reloj mientras escribes, puedes alargar la sesión
@@ -448,15 +570,17 @@ function salir(){ // el reloj sigue corriendo; puedes volver a entrar mientras q
   mostrar('inicio');renderInicio();
   toast(`Puedes volver mientras corra el reloj · quedan ${fmtT(queda(s))}`);
 }
-function terminar(){
+async function terminar(){
   if(!cur)return;
   const s=cur;
   comprometer(cortar((txt.value||s.borrador||'')+' '));vaciar();
   txt.value='';s.borrador='';s.cerrada=true;s.mod=Date.now();
   if(!s.frag.length){s.borrada=true}
-  cur=null;clearInterval(reloj);soltarLock();guardar();
+  cur=null;clearInterval(reloj);soltarLock();guardar();rumboTxt='';$('rumbo').textContent='';
   mostrar('inicio');renderInicio();
   if(s.borrada)return toast('Sesión vacía: no se guardó nada.');
+  const r=await anunciar();
+  if(r==='leer'||r==='mapa')return;
   if(sellada(s))toast(`Sellada hasta las ${fmtHora(s.fin)}`);
   else mensaje(`<h3>Ya puedes mirar atrás</h3><p class="sub">${nf(s.palabras)} palabras en ${s.dur} minutos.</p>`,[['leer','Leer','pri'],['ok','Luego']]).then(r=>{if(r==='leer')abrirLectura(s)});
 }
@@ -487,6 +611,129 @@ setInterval(()=>{
   if(vista==='inicio'){const a=activa();if(a){if(vencida(a)){cur=a;terminar()}else pintarCurso(a)}}
 },1000);
 
+/* ---------- temporada: mapa con niebla, cantos y ofrendas ---------- */
+const P=window.ORFEO_TEMPORADA||null;
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];
+const rom=i=>ROM[i]||String(i+1);
+const RANGOS=[[0,'Copista'],[1,'Escriba'],[3,'Cronista'],[6,'Autor']];
+const rango=()=>{const h=(S.hechas||[]).length;let r=RANGOS[0][1];for(const [n,t] of RANGOS)if(h>=n)r=t;return r};
+// una temporada nueva nace con mod 0: si otro dispositivo ya tiene progreso, gana el de la nube
+function nuevaTemp(prev){const now=Date.now();return{id:P.id,clave:P.id+'@'+now,inicio:now,anunciadas:0,leidas:[],ofrendas:prev?prev.ofrendas||{}:{},prueba:prev?!!prev.prueba:false,mod:prev?now:0}}
+function asegurarTemp(){if(P&&(!S.temporada||S.temporada.id!==P.id))S.temporada=nuevaTemp()}
+const T=()=>P&&S.temporada&&S.temporada.id===P.id?S.temporada:null;
+const umbral=i=>{const u=P.zonas[i].u;return T()&&T().prueba?Math.max(5,Math.round(u/20)):u};
+const palabrasTemp=()=>{const t=T();return t?vivas().filter(s=>s.temp===t.clave&&s.cerrada).reduce((n,s)=>n+(s.palabras||0),0):0};
+function abiertasCon(w){let n=0;while(n<P.zonas.length&&w>=umbral(n))n++;return n}
+const abiertas=()=>abiertasCon(palabrasTemp());
+const porLeer=()=>{const t=T(),n=abiertas();let k=0;for(let i=0;i<n;i++)if(!t.leidas.includes(i))k++;return k};
+function tocarTemp(){const t=T();if(t){t.mod=Date.now();guardar()}}
+// cuánto llevas hacia la zona siguiente (0 a 1)
+function avance(w,n){if(n>=P.zonas.length)return 1;const a=n?umbral(n-1):0,b=umbral(n);return Math.max(0,Math.min(1,(w-a)/(b-a)))}
+const luzCumbre=w=>(.07+.55*Math.min(1,w/umbral((P.cumbre||P.zonas.length)-1))).toFixed(3);
+
+function pintarTemp(){
+  const el=$('temp'),t=T();el.hidden=!t;if(!t)return;
+  const w=palabrasTemp(),n=abiertas(),k=porLeer(),sig=P.zonas[n];
+  el.style.setProperty('--luz',luzCumbre(w));
+  el.innerHTML=`<div class="mono">Temporada · ${rango()}</div><h2>${esc(P.titulo)}</h2>
+    <div class="cuentas">${P.zonas.map((z,i)=>`<span class="${i<n&&!t.leidas.includes(i)?'nueva':''}"><b style="--p:${i<n?100:i===n?Math.round(avance(w,n)*100):0}%"></b></span>`).join('')}</div>
+    <p class="faltan">${sig?`Zona ${rom(n)} de ${P.zonas.length} · faltan <b>${nf(umbral(n)-w)}</b> palabras para <b>${esc(sig.n)}</b>`:`Temporada completa · ${nf(w)} palabras`}</p>
+    ${k?`<span class="porleer mono">${k} ${k===1?'canto':'cantos'} por leer</span>`:''}`;
+}
+$('temp').onclick=()=>irMapa();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;if(b.dataset.ir==='mapa')irMapa();else{mostrar('inicio');renderInicio()}});
+
+function irMapa(){pintarMapa();mostrar('mapa')}
+function pintarMapa(){
+  const t=T();if(!t)return;
+  const w=palabrasTemp(),n=abiertas(),cum=(P.cumbre||P.zonas.length)-1;
+  $('m-titulo').textContent=P.titulo;
+  $('m-rango').innerHTML=`${rango()}<br><span style="color:var(--faint)">${nf(w)} palabras</span>`;
+  $('m-obra').textContent=`${P.autor}, ${P.obra}`;
+  $('m-cuentas').innerHTML=P.zonas.map((z,i)=>`<span class="${i<n&&!t.leidas.includes(i)?'nueva':''}"><b style="--p:${i<n?100:i===n?Math.round(avance(w,n)*100):0}%"></b></span>`).join('');
+  $('m-faltan').innerHTML=n<P.zonas.length?`Faltan <b>${nf(umbral(n)-w)}</b> palabras para la zona ${rom(n)}.`:'Recorriste el descenso completo.';
+  $('ruta').style.setProperty('--luz',luzCumbre(w));
+  $('ruta').innerHTML=`<div class="boca mono">La superficie</div>`+P.zonas.map((z,i)=>{
+    const ab=i<n,nueva=ab&&!t.leidas.includes(i),prox=i===n;
+    const cls=['nodo',ab?'abierta':prox?'proxima':'niebla',nueva?'nueva':'',i===cum?'cumbre':''].join(' ');
+    const nom=ab||prox?esc(z.n):'· · · · ·';
+    const sub=ab?(nueva?'nuevo · toca para leer':'leído'):prox?`faltan ${nf(umbral(i)-w)}`:'';
+    return `<button type="button" class="${cls}" data-z="${i}"><span class="dot">${rom(i)}</span>${prox?`<span class="anillo" style="--p:${Math.round(avance(w,n)*100)}%"></span>`:''}
+      <span class="lab"><span class="nom">${nom}</span>${sub?`<span class="sub mono" style="display:block">${sub}</span>`:''}</span></button>`;
+  }).join('');
+  // libro de temporada
+  const lb=$('libro');lb.hidden=n<P.zonas.length;
+  if(!lb.hidden){
+    const ses=vivas().filter(s=>s.temp===t.clave&&s.cerrada),dias=new Set(ses.map(s=>new Date(s.inicio).toDateString())).size;
+    lb.innerHTML=`<div class="mono" style="color:var(--gold)">Libro de temporada</div><h2 style="margin-top:6px">${esc(P.titulo)}</h2>
+      <div class="grande">${nf(w)} palabras</div>
+      <dl><dt>Sesiones</dt><dd>${ses.length}</dd><dt>Días</dt><dd>${dias}</dd><dt>Desde</dt><dd>${new Date(t.inicio).toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})}</dd><dt>Rango</dt><dd>${rango()}</dd></dl>`;
+  }
+  $('ofrendas').innerHTML=P.zonas.map((z,i)=>`<label class="of ${i<n?'ganada':''}"><span>${rom(i)}</span><input id="of-${i}" data-of="${i}" maxlength="80" placeholder="${i<n?'Ya la ganaste':'Sin ofrenda'}" value="${esc(t.ofrendas[i]||'')}"></label>`).join('');
+  $('prueba').classList.toggle('on',!!t.prueba);
+}
+$('ruta').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const i=+b.dataset.z,n=abiertas();
+  if(i<n)return abrirCanto(i);
+  toast(i===n?`Se abre a las ${nf(umbral(i))} palabras de temporada`:'La niebla todavía cubre esta zona')};
+$('ofrendas').onchange=e=>{const x=e.target.closest('[data-of]');if(!x)return;const t=T();const v=x.value.trim();if(v)t.ofrendas[x.dataset.of]=v;else delete t.ofrendas[x.dataset.of];tocarTemp()};
+$('prueba').onclick=()=>{const t=T();t.prueba=!t.prueba;t.anunciadas=abiertas();tocarTemp();pintarMapa()};
+$('reiniciar').onclick=async()=>{const r=await mensaje(`<h3>¿Reiniciar la temporada?</h3><p class="sub">La niebla vuelve a cubrir todo el mapa. Tus sesiones y tus ofrendas no se borran.</p>`,[['no','Cancelar'],['si','Reiniciar','peligro']]);
+  if(r==='si'){S.temporada=nuevaTemp(T());S.temporada.mod=Date.now();guardar();pintarMapa();toast('Vuelves a la superficie.')}};
+
+let canto=0;
+async function abrirCanto(i){
+  if(activa())return mensaje(`<h3>Todavía no</h3><p class="sub">Tienes una sesión en curso. Los cantos se leen cuando terminas de escribir, nunca mientras.</p>`,[['ok','Entendido','pri']]);
+  const t=T(),z=P.zonas[i],n=abiertas();canto=i;
+  if(!t.leidas.includes(i)){t.leidas.push(i);tocarTemp()}
+  $('c-num').textContent=`${rom(i)} · ${P.zonas.length}`;
+  $('c-nombre').textContent=z.n;
+  $('c-entrada').hidden=i!==0;$('c-entrada').textContent=P.entrada||'';
+  $('c-texto').innerHTML=z.t.map(p=>`<p>${esc(p)}</p>`).join('');
+  const of=t.ofrendas[i];
+  $('c-ofrenda').innerHTML=of?`<div class="ganaste"><small>Tu ofrenda</small>${esc(of)}</div>`:'';
+  $('c-firma').innerHTML=`${esc(P.autor)} · ${esc(P.obra)}<br>trad. ${esc(P.traductor)} · dominio público · <a href="${esc(P.fuente)}" target="_blank" rel="noopener">Wikisource</a>`;
+  $('c-ant').disabled=i===0;$('c-sig').disabled=i+1>=n;
+  $('c-sig').textContent=i+1>=P.zonas.length?'Fin':i+1>=n?'En la niebla':'Siguiente →';
+  mostrar('canto');
+}
+$('c-ant').onclick=()=>{if(canto>0)abrirCanto(canto-1)};
+$('c-sig').onclick=()=>{if(canto+1<abiertas())abrirCanto(canto+1)};
+
+function campana(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),t0=a.currentTime;
+  [392,523.25,659.25,783.99].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=t0+i*.14;o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+2.1)});
+  setTimeout(()=>a.close(),3000)}catch(e){}}
+// al cerrar una sesión: si se abrió alguna zona, se anuncia
+async function anunciar(){
+  const t=T();if(!t)return;
+  const n=abiertas();if(n<=t.anunciadas)return;
+  const desde=t.anunciadas,i=n-1,z=P.zonas[i],extra=n-desde-1,of=t.ofrendas[i];
+  t.anunciadas=n;
+  if(n===P.zonas.length){S.hechas=S.hechas||[];if(!S.hechas.some(h=>h.clave===t.clave))S.hechas.push({clave:t.clave,id:P.id,fin:Date.now(),palabras:palabrasTemp()})}
+  tocarTemp();renderInicio();campana();
+  const fin=n===P.zonas.length;
+  const r=await mensaje(`<div class="revela"><div class="mono" style="color:var(--dim)">${fin?'Fin del descenso':'La niebla se abre'}</div>
+    <div class="romano">${rom(i)}</div><div class="zname">${esc(z.n)}</div>
+    <p class="sub">${extra>0?`Y ${extra} ${extra===1?'zona más':'zonas más'} antes de esta. `:''}${of?`Te ganaste tu ofrenda: <b style="color:var(--gold)">${esc(of)}</b>.`:fin?`Subes a ${rango()}.`:'Un nuevo canto te espera.'}</p></div>`,
+    [['leer','Leer el canto','pri'],['mapa','Ver el mapa'],['ok','Luego']]);
+  if(r==='leer')abrirCanto(desde);else if(r==='mapa')irMapa();
+  return r;
+}
+// durante la escritura: solo una línea discreta con el rumbo; el canto nunca se muestra aquí
+let rumboTxt='';
+function pintarRumbo(){
+  const el=$('rumbo'),t=T();
+  let s='';
+  if(t&&cur&&cur.temp===t.clave){
+    const vivo=(cur.palabras||0)+contar(cur.oculto||'')+contar(txt.value||''),w=palabrasTemp()+vivo,n=abiertasCon(w),base=abiertas();
+    if(n>base)s='Se abrió una zona. La verás al terminar.';
+    else if(n<P.zonas.length)s=`${rom(n)} · ${P.zonas[n].n} · faltan ${nf(umbral(n)-w)}`;
+    else s='Temporada completa';
+    el.classList.toggle('luz',n>base);
+  }
+  if(s!==rumboTxt){rumboTxt=s;el.textContent=s}
+}
+
 /* ---------- guardado: este dispositivo + nube (Supabase) ---------- */
 const CFG=window.ORFEO_CONFIG||{};
 const NUBE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase&&!/TU-PROYECTO|PEGA-AQUI/.test(CFG.supabaseUrl+CFG.supabaseAnonKey));
@@ -511,12 +758,18 @@ async function sincronizar(){
   try{
     const r=await sb.from('orfeo').select('data').eq('user_id',uid).maybeSingle();
     if(r.error)throw r.error;
-    const remotas=(r.data&&r.data.data&&Array.isArray(r.data.data.sesiones))?r.data.data.sesiones:[];
+    const rd=(r.data&&r.data.data)||{};
+    const remotas=Array.isArray(rd.sesiones)?rd.sesiones:[];
     S.sesiones=fusionar(S.sesiones,remotas);
+    // temporada: gana la modificada más recientemente; los libros de temporada se suman
+    if(rd.temporada&&(!S.temporada||(rd.temporada.mod||0)>(S.temporada.mod||0)))S.temporada=rd.temporada;
+    asegurarTemp();
+    if(Array.isArray(rd.hechas)){S.hechas=S.hechas||[];for(const h of rd.hechas)if(!S.hechas.some(x=>x.clave===h.clave))S.hechas.push(h)}
     if(cur){const i=S.sesiones.findIndex(s=>s.id===cur.id);if(i>=0)S.sesiones[i]=cur}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     if(vista==='inicio'&&!$('capa-msg').classList.contains('on'))renderInicio();
-    if(JSON.stringify(S.sesiones)!==JSON.stringify(remotas)){
+    if(vista==='mapa')pintarMapa();
+    if(JSON.stringify(S.sesiones)!==JSON.stringify(remotas)||JSON.stringify(S.temporada||null)!==JSON.stringify(rd.temporada||null)||JSON.stringify(S.hechas||[])!==JSON.stringify(rd.hechas||[])){
       const {error}=await sb.from('orfeo').upsert({user_id:uid,data:S,actualizado:Date.now(),updated_at:new Date().toISOString()});
       if(error)throw error;
     }
@@ -534,6 +787,7 @@ function sesion(s){
 }
 async function conectar(){
   try{const c=localStorage.getItem(KEY);if(c){const x=JSON.parse(c);if(x&&Array.isArray(x.sesiones))S=x}}catch(e){}
+  asegurarTemp();
   durSel=DUR.includes(S.dur)?S.dur:15;if(S.dur&&!DUR.includes(S.dur))$('min-otro').value=S.dur;
   pintarChips();pintarModos();renderInicio();
   for(const x of vivas())if(!x.cerrada&&x.pausa!=null)reanudar(x); // sesiones de la versión con pausa
