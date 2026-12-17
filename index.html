@@ -400,9 +400,10 @@ h1 i{color:var(--ember);font-style:normal}
 /* columna izquierda (computadora): lo que te espera */
 .pextra{display:none}
 @media (min-width:1100px){
-  .pextra{display:block;flex:1;min-height:0;overflow-y:auto;padding-bottom:300px}
-  .px-sig{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border:2px solid #3b3552;background:#1b1829;padding:10px;margin-bottom:12px}
-  .px-sig canvas{width:64px;height:64px;image-rendering:pixelated}
+  .pextra{display:none}
+  .px-sig{margin-top:6px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border:2px solid #3b3552;background:#1b1829;padding:10px;margin-bottom:12px}
+  .px-sig canvas{width:64px;height:64px;image-rendering:pixelated;opacity:.75}
+  .px-sig em{display:block;font-style:normal;font-family:'VT323',monospace;font-size:18px;color:var(--dim);margin-top:4px}
   .px-sig .px{font-size:8px;color:var(--dim)}
   .px-sig b{display:block;font-family:'VT323',monospace;font-size:24px;font-weight:400;color:var(--paper);line-height:1;margin:4px 0}
   .px-sig span{font-family:'VT323',monospace;font-size:18px;color:var(--gold)}
@@ -410,6 +411,13 @@ h1 i{color:var(--ember);font-style:normal}
   .px-fila b{color:var(--paper);font-weight:400;text-align:right}
   .px-fila b.oro{color:var(--gold)}
 }
+
+/* ajustes: texto a la izquierda, control compacto a la derecha, sin desbordar */
+.mt-c{overflow-x:hidden}
+.ajuste{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.ajuste small{display:block;font-size:16px;color:var(--faint);margin-top:2px}
+.ajuste .pxbtn{min-width:0;min-height:40px;padding:8px 10px;font-size:8px;white-space:nowrap}
+.ajuste .pxbtn.peligro{background:#1b1829;color:var(--ember);box-shadow:inset 0 -3px 0 #0d0b14,inset 0 2px 0 #3b3552}
 </style>
 </head>
 <body>
@@ -543,7 +551,7 @@ h1 i{color:var(--ember);font-style:normal}
     <div class="ajuste"><span>Meta de la temporada: <b id="meta-v" style="color:var(--gold);font-weight:400"></b></span><button type="button" class="pxbtn mini" id="meta-b">Cambiar</button></div>
     <div class="ajuste"><span>Sonidos</span><button type="button" class="switch" id="sonido" aria-label="Sonidos"></button></div>
     <div class="ajuste"><span>Empezar la temporada de cero (tus textos no se borran)</span><button type="button" class="pxbtn mini peligro" id="reiniciar">Reiniciar</button></div>
-    <div class="ajuste"><span>Cuenta y sincronización</span><button class="pxbtn mini" id="estado">Guardado aquí</button></div>
+    <div class="ajuste"><span>Cuenta y sincronización<small id="estado-t">Guardado en este dispositivo</small></span><button type="button" class="pxbtn mini" id="estado">Cuenta</button></div>
   </div>
 </div></div>
 <div class="capa setup" id="setup"><div class="panel spanel">
@@ -1071,7 +1079,7 @@ function pintarHud(){
   $('h-rango').textContent=rango();
   $('h-zona').textContent=n>=NZ()?'Completo':'Zona '+rom(n)+'/'+rom(NZ()-1);
   $('h-xp').style.width=Math.round(avance(w,n)*100)+'%';
-  $('h-faltan').innerHTML=(n<NZ()?`${esc(heroeNombre())} necesita <b>${nf(umbral(n)-w)}</b> palabras para llegar a <b>${esc(P.zonas[n].n)}</b>`:`<b>${nf(w)}</b> palabras · recorriste el descenso`)
+  $('h-faltan').innerHTML=(n<NZ()?`${esc(heroeNombre())} necesita <b>${nf(umbral(n)-w)}</b> palabras para llegar a <b>${esc(P.zonas[n].n)}</b>`+(t.ofrendas[n]?`<br><span style="color:var(--dim)">Premio: ${esc(t.ofrendas[n])}</span>`:''):`<b>${nf(w)}</b> palabras · recorriste el descenso`)
     +(k?`<br><span style="color:var(--ember)">${k} ${k===1?'canto':'cantos'} sin escuchar: toca el "!" en el mapa</span>`:'')
     +(!k&&fichasNuevas()?`<br><span style="color:var(--ember)">${fichasNuevas()} ${fichasNuevas()===1?'ficha nueva':'fichas nuevas'} en el Códice (menú)</span>`:'');
 }
@@ -1116,17 +1124,10 @@ $('reiniciar').onclick=async()=>{const r=await mensaje(`<h3>¿Reiniciar la tempo
 
 function pintarExtra(){
   const t=T();if(!t||!matchMedia('(min-width:1100px)').matches)return;
-  const w=palabrasTemp(),n=abiertas(),meta=t.meta||metaBase(),z=P.zonas[n],hoy=new Date().toDateString();
-  const hoyW=vivas().filter(s=>s.temp===t.clave&&new Date(s.inicio).toDateString()===hoy).reduce((k,s)=>k+(s.palabras||0),0);
-  const sig=n<NZ()?P.zonas.slice(n).map((x,j)=>t.ofrendas[n+j]?{i:n+j,of:t.ofrendas[n+j]}:null).find(Boolean):null;
-  $('pextra').innerHTML=(z?`<div class="px-sig"><canvas width="64" height="64" id="px-c"></canvas><div><div class="px">Siguiente zona</div><b>${esc(z.n)}</b><span>faltan ${nf(umbral(n)-w)} palabras</span></div></div>`:'')
-    +`<div class="px-fila"><span>Mundo</span><b>${esc(P.obra)}</b></div>`
-    +`<div class="px-fila"><span>Temporada</span><b>${nf(w)} / ${nf(meta)}</b></div>`
-    +`<div class="px-fila"><span>Hoy</span><b>${nf(hoyW)} palabras</b></div>`
-    +`<div class="px-fila"><span>Códice</span><b>${fichasAbiertas().length} / ${(P.codice||[]).length}</b></div>`
-    +(sig?`<div class="px-fila"><span>Próximo premio</span><b class="oro">${esc(sig.of)}</b></div>`:`<div class="px-fila"><span>Próximo premio</span><b>sin anotar</b></div>`)
-    +(t.proyecto?`<div class="px-fila"><span>Proyecto</span><b>${esc(t.proyecto)}</b></div>`:'');
-  if(z){const g=$('px-c').getContext('2d');sprite(g,z.s,32,62,4,(t.visto||0)<=n)}
+  // solo lo que te espera: la próxima zona y, si la anotaste, su premio
+  const w=palabrasTemp(),n=abiertas(),z=P.zonas[n],of=z&&t.ofrendas[n];
+  $('pextra').innerHTML=z?`<div class="px-sig"><canvas width="64" height="64" id="px-c"></canvas><div><div class="px">Siguiente zona</div><b>${esc(z.n)}</b><span>faltan ${nf(umbral(n)-w)}</span>${of?`<em>Premio: ${esc(of)}</em>`:''}</div></div>`:'';
+  if(z){const g=$('px-c').getContext('2d');sprite(g,z.s,32,62,4,false)}
 }
 
 /* ---------- nueva temporada: ¿qué vas a escribir? ---------- */
@@ -1483,7 +1484,7 @@ if(P){prepararMundo();if(document.fonts)document.fonts.load(`${8*PX}px VT323`).t
 const CFG=window.ORFEO_CONFIG||{};
 const NUBE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase&&!/TU-PROYECTO|PEGA-AQUI/.test(CFG.supabaseUrl+CFG.supabaseAnonKey));
 let sb=null,uid=null,correo=null,ocupado=false,pendiente=false,temporizador=null;
-function estado(t){$('estado').textContent=t}
+function estado(t){$('estado-t').textContent=t}
 function guardarLocal(){S.actualizado=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function guardar(){
   guardarLocal();
