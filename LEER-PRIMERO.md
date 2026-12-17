@@ -14,7 +14,7 @@ Web: https://antoniotecuenta.github.io/orfeo/
 
 ## Temporadas
 
-Una temporada es un mapa con niebla. Las palabras de las sesiones que cierras despejan zonas, y cada zona abre un pasaje de una obra clásica. Los pasajes se leen solo al terminar de escribir, nunca durante la sesión. La primera temporada es *El descenso de Orfeo* (Virgilio, *Geórgicas* IV, trad. de Eugenio de Ochoa, dominio público): 9 zonas hasta las 10.000 palabras.
+La pantalla de inicio es el juego: un mapa en 16 bits con niebla y el botón para escribir. Las palabras de las sesiones que cierras despejan zonas, y Orfeo camina hasta donde llegaste. Cada zona abre un canto de una obra clásica, contado como diálogo frase por frase. Los cantos se escuchan solo al terminar de escribir, nunca durante la sesión. La primera temporada es *El descenso de Orfeo* (Virgilio, *Geórgicas* IV, trad. de Eugenio de Ochoa, dominio público): 9 zonas hasta las 10.000 palabras.
 
 - Cada temporada es un archivo (`temporada-orfeo.js`) con el texto, los nombres de las zonas y las palabras que abre cada una.
 - En el mapa anotas tus ofrendas, es decir, lo que te das al abrir cada zona.

@@ -151,7 +151,6 @@ h1 i{color:var(--ember);font-style:normal}
 .alerta{color:var(--ember);margin-top:6px;animation:parpadeo 1s steps(2) infinite}
 @keyframes parpadeo{50%{opacity:.3}}
 
-#v-mapa .wrap{padding-bottom:60px}
 .mtitulo{font-family:'Press Start 2P',monospace;font-size:17px;line-height:1.5;margin:2px 0 4px}
 .mobra{color:var(--dim);margin-bottom:14px}
 .hud{position:sticky;top:env(safe-area-inset-top);z-index:3;padding:10px 12px;margin:0 0 14px}
@@ -174,18 +173,40 @@ h1 i{color:var(--ember);font-style:normal}
 .switch.on{background:var(--gold);border-color:var(--gold)}
 .switch.on::after{left:23px;background:var(--ink)}
 
-#v-canto #c-spr{width:96px;height:96px;image-rendering:pixelated;margin:0 0 10px}
-#v-canto .num{color:var(--gold)}
-#v-canto h2{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.05;margin:6px 0 18px}
-.entrada{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:19px;margin-bottom:18px}
-.verso p{font-size:19px;line-height:1.75;margin-bottom:1.1em;text-wrap:pretty}
-.verso p:first-child::first-letter{font-family:var(--serif);font-size:3.2em;float:left;line-height:.85;padding:6px 8px 0 0;color:var(--gold)}
-.firma{color:var(--faint);margin-top:22px;line-height:1.7}
-.firma a{color:var(--dim)}
-.ganaste{margin-top:24px;padding:12px 14px;border:2px solid var(--gold);box-shadow:0 0 0 2px #07060b;color:var(--gold);font-family:'VT323',monospace;font-size:26px;line-height:1.1}
-.ganaste small{display:block;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--dim);margin-bottom:6px}
-.pasos{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.juego{padding-bottom:140px}
+.juego .lema{margin-bottom:16px}
+.estado{position:static!important;transform:none!important;display:block;margin:26px auto 0}
+.accion{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;justify-content:center;align-items:stretch;
+  padding:26px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(15,13,12,0),rgba(15,13,12,.95) 38%)}
+.accion .pxbtn{min-height:54px}
+#a-ir{flex:1;max-width:280px;font-size:12px;animation:llama 1.6s steps(2) infinite}
+@keyframes llama{50%{box-shadow:inset 0 -4px 0 #9c7d43,inset 0 2px 0 #f3dfa6,0 0 0 3px rgba(217,191,134,.35)}}
+.pxbtn.mini{font-size:9px;padding:8px 10px;min-width:72px}
+.pxbtn.peligro{color:var(--ember)}
 
+#v-canto{position:fixed;inset:0;background:#07060b;overflow:hidden;-webkit-user-select:none;user-select:none}
+#v-canto.on{display:flex;flex-direction:column}
+.c-barra{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;max-width:520px;width:100%;margin:0 auto}
+.c-barra .volver{margin:0}
+.c-barra .px{color:var(--gold);font-size:9px;text-align:right}
+#c-escena{max-width:520px;margin:0 auto;border-block:2px solid #3b3552;flex:none}
+.c-pasado{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:14px 22px 10px;max-width:520px;width:100%;margin:0 auto;
+  -webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+.c-pasado p{font-family:'VT323',monospace;font-size:22px;line-height:1.15;color:var(--paper);transition:filter .7s,opacity .7s,transform .7s}
+.c-pasado p.sube{animation:sube .6s ease-out}
+@keyframes sube{from{transform:translateY(60px);filter:blur(0);opacity:1}}
+.c-pie{flex:none;padding:0 12px calc(14px + env(safe-area-inset-bottom));max-width:520px;width:100%;margin:0 auto}
+.dialogo{position:relative;background:#f4ecdb;color:#1d1626;border:4px solid #1d1626;box-shadow:0 0 0 4px #f4ecdb,0 0 0 7px #6b6185;border-radius:6px;
+  margin:7px;padding:16px 16px 22px;min-height:136px;cursor:pointer;outline:0}
+.d-nombre{position:absolute;top:-17px;left:12px;background:#1d1626;color:var(--gold);padding:5px 9px;border-radius:3px;font-size:9px}
+.d-nombre:empty{display:none}
+.d-texto{font-family:'VT323',monospace;font-size:26px;line-height:1.1;min-height:3.3em;white-space:pre-wrap}
+.d-mas{position:absolute;right:14px;bottom:6px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #e9573f;opacity:0}
+.d-mas.on{opacity:1;animation:baja .6s steps(2) infinite}
+@keyframes baja{50%{transform:translateY(4px)}}
+.d-texto .obj{color:#9c2f22}
+.c-fin{padding:4px 4px 0;text-align:center}
+.c-fin .firma{margin-top:12px;font-size:11px}
 .rumbo{flex:none;color:var(--faint);padding:0 0 calc(14px + env(safe-area-inset-bottom));transition:color .6s}
 .rumbo .seg{display:inline-block;width:7px;height:9px;margin-right:2px;background:#332c27;vertical-align:-1px}
 .rumbo .seg.on{background:var(--gold)}
@@ -211,57 +232,45 @@ h1 i{color:var(--ember);font-style:normal}
 .rv-of small{display:block;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--dim);margin-bottom:6px}
 .rv-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .rv-luego{margin-top:10px;color:var(--faint);font-family:'VT323',monospace;font-size:22px;padding:10px 16px}
-@media (prefers-reduced-motion:reduce){.rv-t,.rv-rayos,#rv-spr,.alerta,.rumbo.luz{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv-t,.rv-rayos,#rv-spr,.alerta,.rumbo.luz,#a-ir,.d-mas.on,.c-pasado p.sube{animation:none}}
 </style>
 </head>
 <body>
 
-<!-- ===== Inicio ===== -->
+<!-- ===== Inicio: el juego ===== -->
 <section id="v-inicio" class="vista on">
-  <div class="wrap">
+  <div class="wrap juego">
     <header>
       <h1>Orfeo<i>.</i></h1>
       <div class="total mono" id="total"></div>
     </header>
     <p class="lema">No mires atrás.</p>
-
-    <button type="button" class="marco temp" id="temp" hidden>
-      <canvas class="pix" id="banner" aria-hidden="true"></canvas>
-      <div class="cuerpo">
-        <div class="tq"><span class="px">Temporada</span><span class="vt" id="t-rango"></span></div>
-        <div class="tt" id="t-titulo"></div>
-        <div class="xp"><div id="t-xp"></div></div>
-        <div class="vt faltan" id="t-faltan"></div>
-        <div class="vt alerta" id="t-alerta" hidden></div>
-      </div>
-    </button>
-
-    <div class="carta" id="nueva">
-      <h2>Nueva sesión</h2>
-      <p>Escribe sin parar. Cada cierta cantidad de palabras, lo que escribes desaparece, pero se guarda para que lo revises al final de la sesión. Escribe, no mires atrás.</p>
-      <div class="modos" id="modos">
-        <button type="button" class="modo" data-h="0"><b>A ciegas</b><span>Cada palabra desaparece al escribirla.</span></button>
-        <button type="button" class="modo" data-h="3"><b>Visión Limitada</b><span>Ves tus últimas líneas, pero solo escribes hacia adelante.</span></button>
-      </div>
-      <div class="chips" id="chips"></div>
-      <div class="fila" style="justify-content:space-between;margin-bottom:16px">
-        <label class="otro">Otro <input id="min-otro" type="number" inputmode="numeric" min="1" max="240" placeholder="min"> min</label>
-      </div>
-      <button class="btn pri empezar" id="empezar">Empezar · 15 min</button>
+    <div class="marco hud">
+      <div class="hud-a"><span class="px" id="h-rango"></span><span class="vt" id="h-zona"></span></div>
+      <div class="xp"><div id="h-xp"></div></div>
+      <div class="vt faltan" id="h-faltan"></div>
     </div>
+    <div class="marco mundo"><canvas class="pix" id="mundo" aria-label="Mapa del descenso: toca una zona abierta para escuchar su canto"></canvas></div>
+    <div class="carta libro" id="libro" hidden></div>
 
-    <div class="carta curso" id="encurso" hidden>
-      <div class="mono" id="curso-t">Sesión en curso</div>
-      <h2 style="margin-top:6px" id="curso-h">Te queda tiempo por escribir</h2>
-      <p>El reloj sigue corriendo. Puedes volver a escribir hasta que se acabe.</p>
-      <button class="btn pri empezar" id="retomar">Continuar</button>
-      <button class="btn empezar" id="cerrar-ses" style="margin-top:10px">Darla por terminada</button>
-    </div>
+    <div class="seccion"><span class="mono">Tus ofrendas</span><span class="mono">una por zona</span></div>
+    <p class="faltan" style="margin:8px 0 6px">Lo que te vas a dar al abrir cada zona. Lo eliges tú: una película, un libro, una tarde libre.</p>
+    <div class="ofrendas" id="ofrendas"></div>
 
-    <div class="seccion"><span class="mono">Tus sesiones</span><span class="mono" id="cuantas"></span></div>
+    <div class="seccion" style="margin-top:30px"><span class="mono">Tus textos</span><span class="mono" id="cuantas"></span></div>
     <div id="lista"></div>
+
+    <div class="seccion" style="margin-top:30px"><span class="mono">Ajustes</span><span></span></div>
+    <div class="ajuste"><span>Modo de prueba: las zonas se abren con 20 veces menos palabras</span><button type="button" class="switch" id="prueba" aria-label="Modo de prueba"></button></div>
+    <div class="ajuste"><span>Sonidos</span><button type="button" class="switch" id="sonido" aria-label="Sonidos"></button></div>
+    <div class="ajuste"><span>Empezar la temporada de cero (tus textos no se borran)</span><button type="button" class="btn peligro" id="reiniciar">Reiniciar</button></div>
+    <button class="estado mono" id="estado">Guardado en este dispositivo</button>
   </div>
-  <button class="estado mono" id="estado">Guardado en este dispositivo</button>
+  <div class="accion" id="accion">
+    <button type="button" class="pxbtn mini" id="a-min"></button>
+    <button type="button" class="pxbtn pri" id="a-ir">Escribir</button>
+    <button type="button" class="pxbtn mini" id="a-modo"></button>
+  </div>
 </section>
 
 <!-- ===== Escritura ===== -->
@@ -285,43 +294,21 @@ h1 i{color:var(--ember);font-style:normal}
   </div>
 </section>
 
-<!-- ===== Mapa de la temporada ===== -->
-<section id="v-mapa" class="vista">
-  <div class="wrap">
-    <button class="volver mono" data-ir="inicio">← Sesiones</button>
-    <h2 class="mtitulo" id="m-titulo"></h2>
-    <p class="vt mobra" id="m-obra"></p>
-    <div class="marco hud">
-      <div class="hud-a"><span class="px" id="h-rango"></span><span class="vt" id="h-zona"></span></div>
-      <div class="xp"><div id="h-xp"></div></div>
-      <div class="vt faltan" id="h-faltan"></div>
-    </div>
-    <div class="marco mundo"><canvas class="pix" id="mundo" aria-label="Mapa del descenso: toca una zona abierta para leer su canto"></canvas></div>
-    <div class="carta libro" id="libro" hidden></div>
-
-    <div class="seccion"><span class="mono">Tus ofrendas</span><span class="mono">una por zona</span></div>
-    <p class="faltan" style="margin:8px 0 6px">Lo que te vas a dar al abrir cada zona. Lo eliges tú: una película, un libro, una tarde libre.</p>
-    <div class="ofrendas" id="ofrendas"></div>
-
-    <div class="seccion" style="margin-top:30px"><span class="mono">Ajustes</span><span></span></div>
-    <div class="ajuste"><span>Modo de prueba: las zonas se abren con 20 veces menos palabras</span><button type="button" class="switch" id="prueba" aria-label="Modo de prueba"></button></div>
-    <div class="ajuste"><span>Sonidos</span><button type="button" class="switch" id="sonido" aria-label="Sonidos"></button></div>
-    <div class="ajuste"><span>Empezar la temporada de cero (tus sesiones no se borran)</span><button type="button" class="btn peligro" id="reiniciar">Reiniciar</button></div>
-  </div>
-</section>
-
-<!-- ===== Lectura de una zona ===== -->
+<!-- ===== Un canto, contado dentro del juego ===== -->
 <section id="v-canto" class="vista">
-  <div class="wrap">
-    <button class="volver mono" data-ir="mapa">← Mapa</button>
-    <canvas id="c-spr" width="96" height="96" aria-hidden="true"></canvas>
-    <div class="px num" id="c-num"></div>
-    <h2 id="c-nombre"></h2>
-    <p class="entrada" id="c-entrada" hidden></p>
-    <div class="verso" id="c-texto"></div>
-    <div id="c-ofrenda"></div>
-    <p class="firma mono" id="c-firma"></p>
-    <div class="pasos"><button class="btn" id="c-ant">← Anterior</button><button class="btn" id="c-sig">Siguiente →</button></div>
+  <div class="c-barra"><button class="volver mono" data-ir="inicio">← Mapa</button><span class="px" id="c-num"></span></div>
+  <canvas class="pix" id="c-escena" aria-hidden="true"></canvas>
+  <div class="c-pasado" id="c-pasado" aria-hidden="true"></div>
+  <div class="c-pie">
+    <div class="dialogo" id="dialogo" role="button" tabindex="0" aria-live="polite">
+      <div class="d-nombre px" id="d-nombre"></div>
+      <div class="d-texto" id="d-texto"></div>
+      <div class="d-mas" id="d-mas"></div>
+    </div>
+    <div class="c-fin" id="c-fin" hidden>
+      <div class="rv-b" id="c-botones"></div>
+      <p class="firma mono" id="c-firma"></p>
+    </div>
   </div>
 </section>
 
@@ -403,21 +390,28 @@ $('capa-msg').addEventListener('click',e=>{if(e.target.id==='capa-msg'){const b=
 
 /* ---------- inicio ---------- */
 let durSel=15;
-function pintarChips(){
-  $('chips').innerHTML=DUR.map(m=>`<button type="button" class="chip ${m===durSel&&!$('min-otro').value?'on':''}" data-m="${m}">${m}</button>`).join('');
-  const m=minutos();$('empezar').textContent='Empezar · '+(m?m+' min':'elige el tiempo');$('empezar').disabled=!m;
+// barra de acción: el juego te lleva a escribir
+function pintarAccion(){
+  const a=activa();
+  $('a-modo').hidden=!!a;
+  if(a){$('a-ir').textContent='Continuar · '+fmtT(queda(a));$('a-min').textContent='Terminar';$('a-min').classList.add('peligro')}
+  else{const t=T(),n=t?abiertas():0;$('a-ir').textContent=!t?'Escribir':n>=NZ()?'Escribir':n?'Seguir bajando':'Bajar al Hades';
+    $('a-min').textContent=durSel+' min';$('a-min').classList.remove('peligro');$('a-modo').textContent=S.hilo?'Visión':'A ciegas'}
 }
-function minutos(){const o=parseInt($('min-otro').value,10);if($('min-otro').value)return o>=1&&o<=240?o:0;return durSel}
-$('chips').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;durSel=+b.dataset.m;$('min-otro').value='';pintarChips()};
-$('min-otro').oninput=pintarChips;
-function pintarModos(){for(const b of document.querySelectorAll('.modo'))b.classList.toggle('on',+b.dataset.h===(S.hilo||0))}
-$('modos').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;S.hilo=+b.dataset.h;pintarModos();guardarLocal()};
+$('a-ir').onclick=()=>{SFX.toque();const a=activa();if(a)return abrirEscritura(a);S.dur=durSel;empezar(durSel)};
+$('a-min').onclick=async()=>{
+  const a=activa();
+  if(!a){durSel=DUR[(DUR.indexOf(durSel)+1)%DUR.length];S.dur=durSel;guardarLocal();SFX.toque();return pintarAccion()}
+  const r=await mensaje(`<h3>¿Darla por terminada?</h3><p class="sub">Ya no podrás volver a escribir en ella. Lo escrito sigue sellado hasta que acabe el reloj (${fmtT(queda(a))}).</p>`,[['no','Cancelar'],['si','Terminar','pri']]);
+  if(r==='si'){reanudar(a);cur=a;terminar()}};
+$('a-modo').onclick=async()=>{SFX.toque();
+  const r=await mensaje(`<h3>Modo de escritura</h3><p class="sub">Cómo desaparece lo que escribes mientras escribes.</p>
+    <div class="modos" style="margin-bottom:10px"><button type="button" class="modo ${S.hilo?'':'on'}" data-r="0"><b>A ciegas</b><span>Cada palabra desaparece al escribirla.</span></button>
+    <button type="button" class="modo ${S.hilo?'on':''}" data-r="3"><b>Visión Limitada</b><span>Ves tus últimas líneas, pero solo escribes hacia adelante.</span></button></div>`,[['ok','Listo']]);
+  if(r==='0'||r==='3'){S.hilo=+r;guardarLocal();pintarAccion()}};
 
 function renderInicio(){
-  pintarTemp();
-  const a=activa();
-  $('nueva').hidden=!!a;$('encurso').hidden=!a;
-  if(a)pintarCurso(a);
+  pintarAccion();pintarHud();pintarMapa();
   const vs=vivas();
   const tot=vs.reduce((n,s)=>n+(s.palabras||0),0);
   $('total').innerHTML=tot?`<b>${nf(tot)}</b> palabras<br>sin mirar atrás`:'';
@@ -442,12 +436,7 @@ $('lista').onclick=async e=>{
   }
   abrirLectura(s);
 };
-$('empezar').onclick=()=>{const m=minutos();if(!m)return;S.dur=m;empezar(m)};
-$('retomar').onclick=()=>{const a=activa();if(a)abrirEscritura(a)};
-function pintarCurso(a){const q=fmtT(queda(a));$('curso-t').textContent='Sesión en curso · '+nf(a.palabras||0)+' palabras';$('curso-h').textContent='Te quedan '+q+' por escribir'}
-$('cerrar-ses').onclick=async()=>{const a=activa();if(!a)return;
-  const r=await mensaje(`<h3>¿Darla por terminada?</h3><p class="sub">Ya no podrás volver a escribir en ella. Lo escrito sigue sellado hasta que acabe el reloj (${fmtT(queda(a))}).</p>`,[['no','Cancelar'],['si','Terminar','pri']]);
-  if(r==='si'){reanudar(a);cur=a;terminar()}};
+
 
 /* ---------- escritura ---------- */
 let cur=null,reloj=null,pendP=false,lock=null,avisoT=null;
@@ -603,9 +592,9 @@ async function terminar(){
   mostrar('inicio');renderInicio();
   if(s.borrada)return toast('Sesión vacía: no se guardó nada.');
   const r=await anunciar();
-  if(r==='leer'||r==='mapa')return;
-  if(sellada(s))toast(`Sellada hasta las ${fmtHora(s.fin)}`);
-  else mensaje(`<h3>Ya puedes mirar atrás</h3><p class="sub">${nf(s.palabras)} palabras en ${s.dur} minutos.</p>`,[['leer','Leer','pri'],['ok','Luego']]).then(r=>{if(r==='leer')abrirLectura(s)});
+  if(r==='leer')return;
+  entrarMundo();
+  toast(sellada(s)?`+${nf(s.palabras)} palabras · tu texto se abre a las ${fmtHora(s.fin)}`:`+${nf(s.palabras)} palabras · tu texto ya está en Tus textos`);
 }
 async function pedirLock(){try{if('wakeLock' in navigator)lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function soltarLock(){try{lock&&lock.release()}catch(e){}lock=null}
@@ -631,7 +620,7 @@ function borrar(s){s.borrada=true;s.frag=[];s.borrador='';s.palabras=0;s.titulo=
 /* cuentas regresivas */
 setInterval(()=>{
   for(const e of document.querySelectorAll('[data-cd]')){const r=+e.dataset.cd-Date.now();e.textContent=fmtT(r);if(r<=0&&vista==='inicio'&&!$('capa-msg').classList.contains('on'))renderInicio()}
-  if(vista==='inicio'){const a=activa();if(a){if(vencida(a)){cur=a;terminar()}else pintarCurso(a)}}
+  if(vista==='inicio'){const a=activa();if(a&&vencida(a)){cur=a;terminar()}else pintarAccion()}
 },1000);
 
 /* ---------- temporada: juego en 16 bits ---------- */
@@ -710,7 +699,7 @@ function prepararMundo(){
     for(let j=1;j<n;j++){const x=Math.round(a.x+(b.x-a.x)*j/n),y=Math.round(a.y+(b.y-a.y)*j/n);B(x-1,y,3,2,'#544a6a');B(x-1,y,3,1,'#6e6388')}}
   // pedestales
   P.zonas.forEach((z,i)=>{const p=nodo(i);B(p.x-19,p.y+2,38,4,'#5a5275');B(p.x-19,p.y+2,38,1,'#8f86ad');B(p.x-17,p.y+6,34,2,'#221c33');B(p.x-14,p.y+8,28,1,'#16121f')});
-  fondo=c;$('banner').width=MW*PX;$('banner').height=64*PX;
+  fondo=c;
   // niebla: una capa por zona, nubes de pixeles
   nieblas=P.zonas.map((z,i)=>{const w=MW+28,h=ZH+18,n=document.createElement('canvas');n.width=w*PX;n.height=h*PX;const q=n.getContext('2d'),r=azar(100+i*13);
     q.fillStyle='rgba(8,7,14,.9)';q.fillRect(0,4*PX,n.width,(h-8)*PX);
@@ -725,7 +714,7 @@ function posHeroe(u){
   const a={x:a0.x+(i?ux*25:0),y:a0.y+(i?uy*25:0)},b={x:b0.x-ux*25,y:b0.y-uy*25};
   return{x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f+2};
 }
-let anim=null,heroeU=null,chispas=[],ultimoPaso=0;
+let anim=null,heroeU=null,chispas=[],ultimoPaso=0,escOpt=null;
 function texto(g,t,x,y,col,tam,placa){g.font=`${tam*PX}px VT323, monospace`;const m=g.measureText(t).width/PX/2;x=Math.max(8+m,Math.min(MW-8-m,x));
   if(placa){g.fillStyle='rgba(7,6,11,.88)';g.fillRect(Math.floor(x-m-3)*PX,(y-tam+1)*PX,Math.ceil(m*2+6)*PX,(tam+1)*PX);g.fillStyle=placa;g.fillRect(Math.floor(x-m-3)*PX,(y-tam+1)*PX,Math.ceil(m*2+6)*PX,PX)}
   g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#05040a';g.fillText(t,x*PX+PX,y*PX+PX);g.fillStyle=col;g.fillText(t,x*PX,y*PX)}
@@ -733,7 +722,7 @@ function texto(g,t,x,y,col,tam,placa){g.font=`${tam*PX}px VT323, monospace`;cons
 function escena(g,y0,h,oy,tm){
   const t=T();if(!t||!fondo)return;
   const w=palabrasTemp(),n=abiertasCon(w),cum=(P.cumbre||NZ())-1;
-  const vis=anim?anim.hasta:Math.min(n,t.visto||0);
+  const vis=escOpt?Math.max(escOpt.vis,Math.min(n,t.visto||0)):anim?anim.hasta:Math.min(n,t.visto||0);
   g.save();g.beginPath();g.rect(0,oy*PX,MW*PX,h*PX);g.clip();
   g.drawImage(fondo,0,y0*PX,MW*PX,h*PX,0,oy*PX,MW*PX,h*PX);
   g.translate(0,(oy-y0)*PX);
@@ -746,7 +735,7 @@ function escena(g,y0,h,oy,tm){
   P.zonas.forEach((z,i)=>{let a=i<vis?0:i===vis?.55:1;if(anim&&i>=anim.desde&&i<anim.hasta)a=Math.max(0,1-anim.k*1.3);if(a<=0)return;
     g.globalAlpha=a;g.drawImage(nieblas[i],(-14+(quieto?0:Math.sin(tm/1900+i*1.7)*7))*PX,(TOP+i*ZH-10)*PX);g.globalAlpha=1});
   // rótulos y avisos
-  const hq=posHeroe(heroeU!=null?heroeU:(t.u0||0));
+  const hq=escOpt?escOpt.heroe:posHeroe(heroeU!=null?heroeU:(t.u0||0));
   P.zonas.forEach((z,i)=>{const p=nodo(i);if(i>vis)return;
     const abierta=i<vis;g.globalAlpha=Math.abs(hq.y-12-(p.y+20))<26&&Math.abs(hq.x-p.x)<60?.25:1;texto(g,rom(i)+' · '+z.n.toUpperCase(),p.x,p.y+19,abierta?'#ebe3d3':'#a39888',8,abierta?'#6b5f80':'#3b3552');
     if(!abierta&&i===n)texto(g,'faltan '+nf(umbral(i)-w),p.x,p.y+28,'#d9bf86',7,'#7a5f2a');
@@ -756,7 +745,7 @@ function escena(g,y0,h,oy,tm){
   chispas=chispas.filter(c=>tm-c.t<c.v);
   for(const c of chispas){const k=(tm-c.t)/c.v;g.globalAlpha=1-k;g.fillStyle=c.col;g.fillRect(Math.round(c.x+c.dx*k*30)*PX,Math.round(c.y-k*34+c.dy*k*8)*PX,PX,PX)}
   // Orfeo
-  const u=heroeU!=null?heroeU:(t.u0||0),q=posHeroe(u),andando=anim&&anim.k<1&&tm-anim.t0>700;
+  const u=heroeU!=null?heroeU:(t.u0||0),q=escOpt?escOpt.heroe:posHeroe(u),andando=anim&&anim.k<1&&tm-anim.t0>700;
   const bote=quieto?0:andando?Math.round(Math.abs(Math.sin(tm/90))*-2):Math.round(Math.sin(tm/520)*.9);
   g.fillStyle='rgba(5,4,10,.55)';g.fillRect((q.x-9)*PX,(q.y+1)*PX,18*PX,2*PX);
   sprite(g,P.heroe,q.x*PX,(q.y+1+bote*2)*PX,PX*2,false);
@@ -786,44 +775,32 @@ let raf=0;
 function cuadro(tm){
   raf=0;if(!T()||!fondo)return;
   actualizarAnim(tm);
-  if(vista==='mapa'){const cv=$('mundo'),g=cv.getContext('2d'),r=cv.getBoundingClientRect(),H=MH(),s=H/r.height;
+  if(vista==='inicio'){const cv=$('mundo'),g=cv.getContext('2d'),r=cv.getBoundingClientRect(),H=MH(),s=H/r.height;
     const y0=Math.max(0,Math.floor((-r.top)*s)-4),y1=Math.min(H,Math.ceil((innerHeight-r.top)*s)+4);
     if(y1>y0)escena(g,y0,y1-y0,y0,tm)}
-  else if(vista==='inicio'&&!$('temp').hidden){const cv=$('banner'),g=cv.getContext('2d'),q=posHeroe(heroeU!=null?heroeU:(T().u0||0));
-    const y0=Math.max(0,Math.min(MH()-64,Math.round(q.y-40)));escena(g,y0,64,0,tm)}
-  if(!quieto&&(vista==='mapa'||vista==='inicio'))raf=requestAnimationFrame(cuadro);
+  else if(vista==='canto'){const g=$('c-escena').getContext('2d'),p=nodo(CT.i);escOpt={vis:CT.i+1,heroe:{x:p.x+(p.x<80?34:-34),y:p.y+2}};escena(g,Math.max(0,p.y-66),90,0,tm);escOpt=null}
+  if(!quieto&&(vista==='inicio'||vista==='canto'))raf=requestAnimationFrame(cuadro);
 }
 function arrancar(){if(!raf&&T()&&fondo)raf=requestAnimationFrame(cuadro)}
 
 /* ---------- pantallas ---------- */
-function pintarTemp(){
-  const el=$('temp'),t=T();el.hidden=!t;if(!t)return;
-  const w=palabrasTemp(),n=abiertas(),k=porLeer(),sig=P.zonas[n],nuevas=n>(t.visto||0);
-  $('t-rango').textContent=rango()+' · zona '+rom(Math.min(n,NZ()-1))+'/'+rom(NZ()-1);
-  $('t-titulo').textContent=P.titulo;
-  $('t-xp').style.width=Math.round(avance(w,n)*100)+'%';
-  $('t-faltan').innerHTML=sig?`Faltan <b>${nf(umbral(n)-w)}</b> palabras para <b>${esc(sig.n)}</b>`:`Descenso completo · ${nf(w)} palabras`;
-  $('t-alerta').hidden=!(nuevas||k);
-  $('t-alerta').textContent=nuevas?'¡La niebla se mueve! Toca para ver el mapa':`${k} ${k===1?'canto':'cantos'} por leer`;
-  arrancar();
-}
-$('temp').onclick=()=>{SFX.toque();irMapa()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;if(b.dataset.ir==='mapa')irMapa();else{mostrar('inicio');renderInicio()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;e.stopPropagation();cortarTipeo();mostrar('inicio');renderInicio();entrarMundo()});
 
 function pintarHud(){
-  const t=T();if(!t)return;const w=palabrasTemp(),n=abiertas();
+  const t=T();if(!t)return;const w=palabrasTemp(),n=abiertas(),k=porLeer();
   $('h-rango').textContent=rango();
   $('h-zona').textContent=n>=NZ()?'Completo':'Zona '+rom(n)+' de '+rom(NZ()-1);
   $('h-xp').style.width=Math.round(avance(w,n)*100)+'%';
-  $('h-faltan').innerHTML=n<NZ()?`<b>${nf(w)}</b> palabras · faltan <b>${nf(umbral(n)-w)}</b> para ${esc(P.zonas[n].n)}`:`<b>${nf(w)}</b> palabras · recorriste el descenso`;
+  $('h-faltan').innerHTML=(n<NZ()?`Orfeo necesita <b>${nf(umbral(n)-w)}</b> palabras para llegar a <b>${esc(P.zonas[n].n)}</b>`:`<b>${nf(w)}</b> palabras · recorriste el descenso`)
+    +(k?`<br><span style="color:var(--ember)">${k} ${k===1?'canto':'cantos'} sin escuchar: toca el "!" en el mapa</span>`:'');
 }
-function irMapa(){
-  const t=T();if(!t)return;
+// vuelve al mundo: si hay zonas nuevas, la niebla se abre y Orfeo camina hasta donde llegaste
+function entrarMundo(){
+  const t=T();if(!t||vista!=='inicio')return;
   const cv=$('mundo');if(cv.height!==MH()*PX){cv.width=MW*PX;cv.height=MH()*PX}
-  $('m-titulo').textContent=P.titulo;$('m-obra').textContent=`${P.autor}, ${P.obra}`;
-  pintarHud();pintarMapa();mostrar('mapa');
-  const va=animarSiToca(),y=(va?nodo(Math.max(0,anim.desde)).y:posHeroe(t.u0||0).y);
-  requestAnimationFrame(()=>{const r=cv.getBoundingClientRect();window.scrollTo({top:scrollY+r.top+y/MH()*r.height-innerHeight*.5,behavior:quieto?'auto':'smooth'})});
+  pintarHud();
+  const va=animarSiToca(),y=(va?nodo(Math.max(0,Math.min(NZ()-1,anim.desde))).y:posHeroe(t.u0||0).y);
+  requestAnimationFrame(()=>{const r=cv.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top+y/MH()*r.height-innerHeight*.45),behavior:quieto?'auto':'smooth'})});
   arrancar();if(quieto)cuadro(0);
 }
 function pintarMapa(){
@@ -836,7 +813,8 @@ function pintarMapa(){
       <div class="grande">${nf(w)} palabras</div>
       <dl><dt>Sesiones</dt><dd>${ses.length}</dd><dt>Días</dt><dd>${dias}</dd><dt>Desde</dt><dd>${new Date(t.inicio).toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})}</dd><dt>Rango</dt><dd>${rango()}</dd></dl>`;
   }
-  $('ofrendas').innerHTML=P.zonas.map((z,i)=>`<label class="of ${i<n?'ganada':''}"><span>${rom(i)}</span><input id="of-${i}" data-of="${i}" maxlength="80" placeholder="${i<n?'Ya la ganaste':'Sin ofrenda'}" value="${esc(t.ofrendas[i]||'')}"></label>`).join('');
+  if(!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.of!=null))
+    $('ofrendas').innerHTML=P.zonas.map((z,i)=>`<label class="of ${i<n?'ganada':''}"><span>${rom(i)}</span><input id="of-${i}" data-of="${i}" maxlength="80" placeholder="${i<n?'Ya la ganaste':'Sin ofrenda'}" value="${esc(t.ofrendas[i]||'')}"></label>`).join('');
   $('prueba').classList.toggle('on',!!t.prueba);
   $('sonido').classList.toggle('on',S.sonido!==false);
 }
@@ -848,30 +826,78 @@ $('mundo').addEventListener('click',e=>{
   const q=posHeroe(t.u0||0);if(Math.hypot(x-q.x,y-q.y+16)<18){SFX.toque();toast(n<NZ()?`Orfeo sigue bajando · faltan ${nf(umbral(n)-palabrasTemp())} palabras`:'Orfeo recorrió todo el descenso')}
 });
 $('ofrendas').onchange=e=>{const x=e.target.closest('[data-of]');if(!x)return;const t=T();const v=x.value.trim();if(v)t.ofrendas[x.dataset.of]=v;else delete t.ofrendas[x.dataset.of];tocarTemp()};
-$('prueba').onclick=()=>{const t=T();t.prueba=!t.prueba;const n=abiertas();t.anunciadas=n;t.visto=Math.min(t.visto||0,n);t.u0=Math.min(t.u0||0,progreso());tocarTemp();irMapa()};
+$('prueba').onclick=()=>{const t=T();t.prueba=!t.prueba;const n=abiertas();t.anunciadas=n;t.visto=Math.min(t.visto||0,n);t.u0=Math.min(t.u0||0,progreso());tocarTemp();renderInicio();entrarMundo()};
 $('sonido').onclick=()=>{S.sonido=S.sonido===false;guardarLocal();$('sonido').classList.toggle('on',S.sonido!==false);SFX.toque()};
-$('reiniciar').onclick=async()=>{const r=await mensaje(`<h3>¿Reiniciar la temporada?</h3><p class="sub">La niebla vuelve a cubrir todo el mapa y Orfeo vuelve a la superficie. Tus sesiones y tus ofrendas no se borran.</p>`,[['no','Cancelar'],['si','Reiniciar','peligro']]);
-  if(r==='si'){S.temporada=nuevaTemp(T());S.temporada.mod=Date.now();guardar();irMapa();toast('Vuelves a la superficie.')}};
+$('reiniciar').onclick=async()=>{const r=await mensaje(`<h3>¿Reiniciar la temporada?</h3><p class="sub">La niebla vuelve a cubrir todo el mapa y Orfeo vuelve a la superficie. Tus textos y tus ofrendas no se borran.</p>`,[['no','Cancelar'],['si','Reiniciar','peligro']]);
+  if(r==='si'){S.temporada=nuevaTemp(T());S.temporada.mod=Date.now();guardar();renderInicio();entrarMundo();toast('Vuelves a la superficie.')}};
 
-let canto=0;
-async function abrirCanto(i){
-  if(activa())return mensaje(`<h3>Todavía no</h3><p class="sub">Tienes una sesión en curso. Los cantos se leen cuando terminas de escribir, nunca mientras.</p>`,[['ok','Entendido','pri']]);
-  const t=T(),z=P.zonas[i],n=abiertas();canto=i;
-  if(!t.leidas.includes(i)){t.leidas.push(i);tocarTemp()}
-  const g=$('c-spr').getContext('2d');g.clearRect(0,0,96,96);sprite(g,z.s,48,96,6,false);
-  $('c-num').textContent=`Zona ${rom(i)} de ${rom(NZ()-1)}`;
-  $('c-nombre').textContent=z.n;
-  $('c-entrada').hidden=i!==0;$('c-entrada').textContent=P.entrada||'';
-  $('c-texto').innerHTML=z.t.map(p=>`<p>${esc(p)}</p>`).join('');
-  const of=t.ofrendas[i];
-  $('c-ofrenda').innerHTML=of?`<div class="ganaste"><small>Tu ofrenda</small>${esc(of)}</div>`:'';
-  $('c-firma').innerHTML=`${esc(P.autor)} · ${esc(P.obra)}<br>trad. ${esc(P.traductor)} · dominio público · <a href="${esc(P.fuente)}" target="_blank" rel="noopener">Wikisource</a>`;
-  $('c-ant').disabled=i===0;$('c-sig').disabled=i+1>=n;
-  $('c-sig').textContent=i+1>=NZ()?'Fin':i+1>=n?'En la niebla':'Siguiente →';
-  mostrar('canto');
+/* ---------- un canto: diálogo que se va escribiendo, frase por frase ---------- */
+// parte el pasaje en frases cortas: corta en el punto (no en "¡ay!," a media frase) y, si sigue larga, en el ; o la , más cercana al centro
+function partir(p){
+  const out=[],re=/[.;:!?…]+["”»)]*(?=\s+[A-ZÁÉÍÓÚÑ¿¡“"«]|\s*$)/g;let ini=0,m;
+  while((m=re.exec(p))){const fin=m.index+m[0].length;out.push(p.slice(ini,fin).trim());ini=fin}
+  const r=p.slice(ini).trim();if(r)out.push(r);
+  const corta=s=>{if(s.split(/\s+/).length<=32)return[s];const mid=s.length/2;let best=-1;
+    for(const sep of[';',':',',']){for(let k=s.indexOf(sep);k>=0;k=s.indexOf(sep,k+1))if(k>s.length*.2&&k<s.length*.8&&(best<0||Math.abs(k-mid)<Math.abs(best-mid)))best=k;if(best>0)break}
+    return best>0?[...corta(s.slice(0,best+1).trim()),...corta(s.slice(best+1).trim())]:[s]};
+  return out.flatMap(corta);
 }
-$('c-ant').onclick=()=>{if(canto>0)abrirCanto(canto-1)};
-$('c-sig').onclick=()=>{if(canto+1<abiertas())abrirCanto(canto+1)};
+const CT={i:0,fr:[],k:-1,tip:null,lleno:true};
+function abrirCanto(i){
+  if(activa())return mensaje(`<h3>Todavía no</h3><p class="sub">Tienes una sesión en curso. Los cantos se escuchan cuando terminas de escribir, nunca mientras.</p>`,[['ok','Entendido','pri']]);
+  const t=T(),z=P.zonas[i];cortarTipeo();
+  CT.i=i;CT.k=-1;CT.fr=[];
+  if(i===0&&P.entrada)CT.fr.push({q:'',t:P.entrada});
+  for(const p of z.t)for(const f of partir(p))CT.fr.push({q:P.narrador||'Proteo',t:f});
+  const of=t.ofrendas[i];if(of)CT.fr.push({q:'',t:'¡Obtuviste tu ofrenda!\n'+of,obj:1});
+  if(!t.leidas.includes(i)){t.leidas.push(i);tocarTemp()}
+  const cv=$('c-escena');if(cv.width!==MW*PX){cv.width=MW*PX;cv.height=90*PX}
+  $('c-num').textContent=`${rom(i)} · ${z.n}`;
+  $('c-pasado').innerHTML='';$('c-fin').hidden=true;$('dialogo').hidden=false;
+  $('c-firma').innerHTML=`${esc(P.autor)} · ${esc(P.obra)} · trad. ${esc(P.traductor)}<br>dominio público · <a href="${esc(P.fuente)}" target="_blank" rel="noopener">Wikisource</a>`;
+  mostrar('canto');
+  setTimeout(avanzar,350);
+}
+function cortarTipeo(){clearInterval(CT.tip);CT.tip=null}
+function avanzar(){
+  if(!CT.lleno){ // si todavía se está escribiendo, se completa de golpe
+    cortarTipeo();const f=CT.fr[CT.k];$('d-texto').textContent=f.t;CT.lleno=true;$('d-mas').classList.add('on');return}
+  // la frase anterior sube y se desenfoca; las de más arriba, más
+  if(CT.k>=0&&!CT.fr[CT.k].obj){const p=document.createElement('p');p.className='sube';p.textContent=CT.fr[CT.k].t;$('c-pasado').appendChild(p);
+    const ps=[...$('c-pasado').children];ps.forEach((x,j)=>{const d=ps.length-1-j;x.style.filter=`blur(${[0,.8,1.8,3.2][d]??5}px)`;x.style.opacity=[.85,.55,.32,.18][d]??0;if(d>5)x.remove()})}
+  CT.k++;
+  if(CT.k>=CT.fr.length)return finCanto();
+  const f=CT.fr[CT.k];
+  $('d-nombre').textContent=f.q;$('d-mas').classList.remove('on');
+  const el=$('d-texto');el.textContent='';
+  if(f.obj){SFX.zona();el.innerHTML=esc(f.t).replace(/\n(.*)$/s,'\n<span class="obj">$1</span>');CT.lleno=true;$('d-mas').classList.add('on');return}
+  if(quieto){el.textContent=f.t;CT.lleno=true;$('d-mas').classList.add('on');return}
+  CT.lleno=false;let c=0,pausa=0;
+  CT.tip=setInterval(()=>{
+    if(pausa>0){pausa--;return}
+    c++;el.textContent=f.t.slice(0,c);
+    const ch=f.t[c-1];if(/[,;:]/.test(ch))pausa=4;else if(/[.!?…]/.test(ch))pausa=7;
+    if(c%3===0&&/\S/.test(ch))nota(520+Math.random()*90,0,.03,'square',.018);
+    if(c>=f.t.length){cortarTipeo();CT.lleno=true;$('d-mas').classList.add('on')}
+  },26);
+}
+function finCanto(){
+  const n=abiertas(),i=CT.i;
+  $('dialogo').hidden=true;$('c-fin').hidden=false;
+  $('c-botones').innerHTML=(i+1<n?`<button type="button" class="pxbtn pri" data-c="sig">Siguiente canto</button>`:'')
+    +`<button type="button" class="pxbtn ${i+1<n?'':'pri'}" data-c="mapa">Volver al mapa</button><button type="button" class="pxbtn" data-c="otra">Otra vez</button>`;
+}
+$('c-botones').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;e.stopPropagation();SFX.toque();
+  if(b.dataset.c==='sig')abrirCanto(CT.i+1);else if(b.dataset.c==='otra')abrirCanto(CT.i);else{mostrar('inicio');renderInicio();entrarMundo()}};
+// tocar en cualquier parte, deslizar hacia arriba o usar el teclado: siguiente frase
+$('v-canto').addEventListener('click',e=>{if(e.target.closest('button,a')||!$('c-fin').hidden)return;avanzar()});
+let toqueY=null;
+$('v-canto').addEventListener('touchstart',e=>{toqueY=e.touches[0].clientY},{passive:true});
+$('v-canto').addEventListener('touchend',e=>{if(toqueY!=null&&toqueY-e.changedTouches[0].clientY>40&&$('c-fin').hidden){e.preventDefault();avanzar()}toqueY=null});
+let ruedaT=0;
+$('v-canto').addEventListener('wheel',e=>{if(e.deltaY>20&&Date.now()-ruedaT>450&&$('c-fin').hidden){ruedaT=Date.now();avanzar()}},{passive:true});
+document.addEventListener('keydown',e=>{if(vista!=='canto'||!$('c-fin').hidden)return;if([' ','Enter','ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();avanzar()}});
+
 
 // pantalla de zona desbloqueada
 function revelar(i,extra,fin){
@@ -895,7 +921,7 @@ async function anunciar(){
   if(fin){S.hechas=S.hechas||[];if(!S.hechas.some(h=>h.clave===t.clave))S.hechas.push({clave:t.clave,id:P.id,fin:Date.now(),palabras:palabrasTemp()})}
   tocarTemp();renderInicio();SFX.zona();
   const r=await revelar(n-1,n-desde-1,fin);
-  if(r==='leer')abrirCanto(desde);else if(r==='mapa')irMapa();
+  if(r==='leer')abrirCanto(desde);
   return r;
 }
 // durante la escritura: una sola línea discreta; el canto nunca se muestra aquí
@@ -947,7 +973,6 @@ async function sincronizar(){
     if(cur){const i=S.sesiones.findIndex(s=>s.id===cur.id);if(i>=0)S.sesiones[i]=cur}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     if(vista==='inicio'&&!$('capa-msg').classList.contains('on'))renderInicio();
-    if(vista==='mapa')pintarMapa();
     if(JSON.stringify(S.sesiones)!==JSON.stringify(remotas)||JSON.stringify(S.temporada||null)!==JSON.stringify(rd.temporada||null)||JSON.stringify(S.hechas||[])!==JSON.stringify(rd.hechas||[])){
       const {error}=await sb.from('orfeo').upsert({user_id:uid,data:S,actualizado:Date.now(),updated_at:new Date().toISOString()});
       if(error)throw error;
@@ -967,8 +992,8 @@ function sesion(s){
 async function conectar(){
   try{const c=localStorage.getItem(KEY);if(c){const x=JSON.parse(c);if(x&&Array.isArray(x.sesiones))S=x}}catch(e){}
   asegurarTemp();
-  durSel=DUR.includes(S.dur)?S.dur:15;if(S.dur&&!DUR.includes(S.dur))$('min-otro').value=S.dur;
-  pintarChips();pintarModos();renderInicio();
+  durSel=DUR.includes(S.dur)?S.dur:15;
+  pintarAccion();renderInicio();setTimeout(entrarMundo,60);
   for(const x of vivas())if(!x.cerrada&&x.pausa!=null)reanudar(x); // sesiones de la versión con pausa
   if(!NUBE){estado('Guardado en este dispositivo');return}
   estado('Conectando…');
