@@ -22,6 +22,12 @@ La pantalla de inicio es el juego: un mapa en 16 bits con niebla y el botón par
 - Cada canto termina con una nota que explica lo que pasó, y cada zona desbloquea fichas en el Códice (personajes, lugares y mitos).
 - Al completar temporadas subes de rango: copista, escriba, cronista y autor.
 
+## Mundos
+
+Cada mundo es un archivo: `temporada-orfeo.js` (cuento) y `mundo-odisea.js`, `mundo-dracula.js`, `mundo-carl.js`, `mundo-piedra-lunar.js` (novelas). Cada uno tiene su mapa, sus sprites, sus notas y su Códice, y guarda su propio progreso.
+
+Los mundos de novela no traen el texto: el libro es un ePub que compraste. Lo cargas desde el selector de Mundos; se lee en tu dispositivo y se guarda ahí (IndexedDB). No se sube a GitHub ni a la nube. Si el ePub es de otra edición, el libro se reparte entre las zonas por extensión.
+
 ## Nube
 
 Usa el mismo proyecto de Supabase que Bestiario, con la tabla `orfeo` (ver `schema.sql`) y el mismo login con GitHub. La dirección `https://antoniotecuenta.github.io/orfeo/` tiene que estar en **Authentication → URL Configuration → Redirect URLs**.

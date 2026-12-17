@@ -357,6 +357,43 @@ h1 i{color:var(--ember);font-style:normal}
   .d-texto{font-size:30px}
   .c-pasado p{font-size:24px}
 }
+
+/* mundos */
+.mundos-b{min-height:38px;font-size:8px;padding:6px 8px;min-width:0}
+.logo .logo-m{color:var(--gold);font-size:18px;margin-top:4px;animation:none;letter-spacing:.06em}
+.mundos{align-items:center!important;z-index:36}
+.wpanel{max-width:560px}
+.wtit{color:var(--gold);align-self:center;padding:10px 4px;font-size:10px}
+.wgrupo{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--dim);margin:14px 0 8px}
+.wcarta{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start;border:2px solid #3b3552;background:#1b1829;padding:10px;margin-bottom:10px;border-radius:2px}
+.wcarta.on{border-color:var(--gold)}
+.wcarta canvas{width:72px;height:72px;image-rendering:pixelated;border:2px solid #07060b}
+.wcarta h4{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.5;color:var(--paper);font-weight:400}
+.wcarta .wobra{font-family:'VT323',monospace;font-size:19px;color:var(--dim);line-height:1.1;margin:3px 0 4px}
+.wcarta .west{font-family:'VT323',monospace;font-size:18px;color:var(--faint);line-height:1.1}
+.wcarta .west b{color:var(--gold);font-weight:400}
+.wcarta .west.ok{color:#7fbf6f}
+.wbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wbtns .pxbtn{min-height:38px;font-size:8px;padding:8px 10px}
+/* lector de novela */
+#v-libro{position:fixed;inset:0;background:#0b0912;overflow:hidden}
+#v-libro.on{display:flex;flex-direction:column}
+.l-barra{flex:none}
+.l-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:auto;overscroll-behavior:contain}
+#b-escena{max-width:680px;margin:0 auto;border-block:2px solid #3b3552}
+.b-cab{max-width:680px;margin:0 auto;padding:18px 22px 6px}
+.b-cab .px{color:var(--gold);font-size:9px}
+.b-cab h2{font-family:'VT323',monospace;font-size:40px;font-weight:400;line-height:1;margin:8px 0 6px;color:var(--paper)}
+.b-guia{color:var(--faint);font-size:18px}
+.b-texto{max-width:680px;margin:0 auto;padding:30vh 22px 18vh}
+.b-texto p{font-family:var(--text);font-size:19px;line-height:1.7;margin:0 0 1em;color:var(--paper);transition:filter .35s,opacity .35s;text-wrap:pretty}
+.b-texto h3{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;color:var(--gold);font-weight:400;margin:1.6em 0 1em;text-align:center}
+.b-texto.verso p{margin:0 0 .2em;line-height:1.6}
+.b-texto .falta{font-family:'VT323',monospace;font-size:22px;color:var(--dim);border:2px dashed #3b3552;padding:16px;text-align:center}
+.b-fin{max-width:680px;margin:0 auto;padding:0 16px 60px}
+.b-prog{flex:none;height:6px;background:#1b1829;border-top:2px solid #3b3552}
+.b-prog div{height:100%;width:0;background:var(--gold)}
+@media (min-width:1100px){.mundos-b{display:block;width:100%;margin-top:6px;min-height:40px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -368,12 +405,13 @@ h1 i{color:var(--ember);font-style:normal}
       <span class="px rangob" id="h-rango"></span>
       <span class="vt" id="h-zona"></span>
       <span class="vt top-pal" id="total"></span>
+      <button type="button" class="pxbtn mini mundos-b" id="mundos-b">Mundos</button>
       <button type="button" class="pxbtn menu-b" id="menu-b" aria-label="Menú"><i></i><i></i><i></i></button>
     </div>
     <div class="xp"><div id="h-xp"></div></div>
   </div>
   <div class="mundo" id="mundo-wrap">
-    <div class="logo"><h1>Orfeo<i>.</i></h1><p class="vt">No mires atrás</p></div>
+    <div class="logo"><h1>Orfeo<i>.</i></h1><p class="vt">No mires atrás</p><p class="vt logo-m" id="logo-m"></p></div>
     <canvas class="pix" id="mundo" aria-label="Mapa del descenso: toca una zona abierta para escuchar su canto"></canvas>
   </div>
   <div class="accion" id="accion">
@@ -424,6 +462,18 @@ h1 i{color:var(--ember);font-style:normal}
       <p class="firma mono" id="c-firma"></p>
     </div>
   </div>
+</section>
+
+<!-- ===== Lectura de una zona de novela: el párrafo del centro se enfoca ===== -->
+<section id="v-libro" class="vista">
+  <div class="c-barra l-barra"><button class="volver mono" data-ir="inicio">← Mapa</button><span class="px" id="b-num"></span></div>
+  <div class="l-scroll" id="l-scroll">
+    <canvas class="pix" id="b-escena" aria-hidden="true"></canvas>
+    <div class="b-cab"><div class="px" id="b-zona"></div><h2 id="b-tit"></h2><p class="vt b-guia">Desliza o toca para avanzar · el párrafo del centro es el que lees</p></div>
+    <div class="b-texto" id="b-texto"></div>
+    <div class="b-fin c-fin" id="b-fin" hidden><div class="nota-fin" id="b-nota"></div><div class="rv-b" id="b-botones"></div><p class="firma mono" id="b-firma"></p></div>
+  </div>
+  <div class="b-prog"><div id="b-prog"></div></div>
 </section>
 
 <!-- ===== Lectura ===== -->
@@ -494,6 +544,14 @@ h1 i{color:var(--ember);font-style:normal}
   <p class="sub s-vista" id="s-vista"></p>
   <div class="btns"><button type="button" class="btn pri" id="s-ok">Comenzar el descenso</button><button type="button" class="btn" id="s-no" hidden>Cancelar</button></div>
 </div></div>
+<div class="capa mundos" id="mundos"><div class="mpanel wpanel">
+  <div class="mtabs"><span class="px wtit">Elige tu mundo</span><button type="button" class="mcerrar" id="mundos-x" aria-label="Cerrar">✕</button></div>
+  <div class="mt-c">
+    <p class="vt msub">Cada mundo guarda su propio progreso. Los de novela necesitan tu ePub: se lee y se guarda solo en este dispositivo.</p>
+    <div id="mundos-lista"></div>
+  </div>
+  <input type="file" id="epub-in" accept=".epub,application/epub+zip" hidden>
+</div></div>
 <div class="toast" id="toast"></div>
 <div class="capa revelar" id="revelar"><div class="rv">
   <div class="rv-t" id="rv-t">Zona desbloqueada</div>
@@ -508,6 +566,10 @@ h1 i{color:var(--ember);font-style:normal}
 <script src="config.js"></script>
 <script src="supabase.js"></script>
 <script src="temporada-orfeo.js"></script>
+<script src="mundo-odisea.js"></script>
+<script src="mundo-dracula.js"></script>
+<script src="mundo-carl.js"></script>
+<script src="mundo-piedra-lunar.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='orfeo-v1', DUR=[5,10,15,20,30,45,60];
@@ -552,7 +614,7 @@ function pintarAccion(){
   const a=activa();
   $('a-modo').hidden=!!a;
   if(a){$('a-ir').textContent='Continuar · '+fmtT(queda(a));$('a-min').textContent='Terminar';$('a-min').classList.add('peligro')}
-  else{const t=T(),n=t?abiertas():0;$('a-ir').textContent=!t?'Escribir':n>=NZ()?'Escribir':n?'Seguir bajando':'Bajar al Hades';
+  else{const t=T(),n=t?abiertas():0;const vb=P.verbos||['Empezar','Seguir'];$('a-ir').textContent=!t?'Escribir':n>=NZ()?'Escribir':n?vb[1]:vb[0];
     $('a-min').textContent=durSel+' min';$('a-min').classList.remove('peligro');$('a-modo').textContent={frase:'Por frase',palabra:'Por palabra',vision:'Visión'}[modoEsc()]}
 }
 $('a-ir').onclick=()=>{SFX.toque();const a=activa();if(a)return abrirEscritura(a);S.dur=durSel;empezar(durSel)};
@@ -784,19 +846,28 @@ setInterval(()=>{
 },1000);
 
 /* ---------- temporada: juego en 16 bits ---------- */
-const P=window.ORFEO_TEMPORADA||null;
+// los mundos: cada archivo mundo-*.js agrega uno. Orfeo es un mundo de cuento; las novelas leen el ePub del usuario
+const MUNDOS=window.ORFEO_MUNDOS||[];
+let P=MUNDOS[0]||null,PAL={};
+const PAL_BASE={k:'#07060b',d:'#1b1829',s:'#3b3552',S:'#6b6185',l:'#8f86ad',g:'#d9bf86',G:'#f3dfa6',w:'#ebe3d3',W:'#ffffff',r:'#e9573f',R:'#8f2a1e',
+  b:'#1f3d63',B:'#4f86b8',c:'#9fd0ee',n:'#2f5a3a',N:'#5f9a52',h:'#e0b38a',H:'#b07e57',o:'#5a3a24',e:'#a9c3d6',E:'#dce9f2',p:'#4a3a6b'};
+const TEMA_BASE={cielo:'#0d1024',estrellas:['#f3dfa6','#4a4a7a'],luna:'#ebe3d3',colinas:'#1e2a3a',pasto:['#5f9a52','#2f5a3a'],roca:['#2c2540','#332b48','#3d3456'],
+  hondo:'#0b0912',textura:'roca',pared:['#06050a','#4a4064'],camino:['#544a6a','#6e6388'],pedestal:['#5a5275','#8f86ad','#221c33'],niebla:['#262239','#1c192b','#302b45'],nieblaBase:'rgba(8,7,14,.9)',boca:true};
+const uZ=i=>P.zonas[i].u!=null?P.zonas[i].u:Math.round(1000*Math.pow(i+1,1.35));
+const heroeNombre=()=>P.heroeNombre||'Orfeo';
 const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];
 const rom=i=>ROM[i]||String(i+1);
 const RANGOS=[[0,'Copista'],[1,'Escriba'],[3,'Cronista'],[6,'Autor']];
 const rango=()=>{const h=(S.hechas||[]).length;let r=RANGOS[0][1];for(const [n,t] of RANGOS)if(h>=n)r=t;return r};
 // una temporada nueva nace con mod 0: si otro dispositivo ya tiene progreso, gana el de la nube
 function nuevaTemp(prev){const now=Date.now();return{id:P.id,clave:P.id+'@'+now,inicio:now,anunciadas:0,visto:0,u0:0,piso:0,leidas:[],codiceVisto:[],ofrendas:prev?prev.ofrendas||{}:{},mod:prev?now:0}}
-function asegurarTemp(){if(P&&(!S.temporada||S.temporada.id!==P.id))S.temporada=nuevaTemp()}
-const T=()=>P&&S.temporada&&S.temporada.id===P.id?S.temporada:null;
+// cada mundo guarda su propia temporada; la temporada única de antes pasa a S.mundos sin perder nada
+function asegurarTemp(){if(!P)return;S.mundos=S.mundos||{};if(S.temporada){if(!S.mundos[S.temporada.id])S.mundos[S.temporada.id]=S.temporada;delete S.temporada}if(!S.mundos[P.id])S.mundos[P.id]=nuevaTemp()}
+const T=()=>P&&S.mundos&&S.mundos[P.id]||null;
 const NZ=()=>P.zonas.length;
 // las zonas se reparten hasta la meta que tú pones, con la curva del paquete (cada vez más espaciadas)
-const metaBase=()=>P.zonas[P.zonas.length-1].u;
-function umbrales(m){m=m||(T()&&T().meta)||metaBase();let prev=0;return P.zonas.map(z=>{const u=Math.max(prev+1,Math.round(m*z.u/metaBase()));prev=u;return u})}
+const metaBase=()=>uZ(P.zonas.length-1);
+function umbrales(m){m=m||(T()&&T().meta)||metaBase();let prev=0;return P.zonas.map((z,i)=>{const u=Math.max(prev+1,Math.round(m*uZ(i)/metaBase()));prev=u;return u})}
 const umbral=i=>umbrales()[i];
 const palabrasTemp=()=>{const t=T();return t?vivas().filter(s=>s.temp===t.clave&&s.cerrada).reduce((n,s)=>n+(s.palabras||0),0):0};
 function abiertasCon(w){const us=umbrales();let n=0;while(n<NZ()&&w>=us[n])n++;const t=T();return Math.max(n,t&&t.piso||0)}
@@ -835,40 +906,47 @@ function sprite(g,nombre,cx,base,cel,sombra){
   const sp=P.sprites&&P.sprites[nombre];if(!sp)return;
   const w=Math.max(...sp.map(r=>r.length)),x0=Math.round(cx-w*cel/2),y0=Math.round(base-sp.length*cel);
   for(let r=0;r<sp.length;r++)for(let c=0;c<sp[r].length;c++){const ch=sp[r][c];if(ch==='.')continue;
-    g.fillStyle=sombra?'#05040a':(P.pal[ch]||'#f0f');g.fillRect(x0+c*cel,y0+r*cel,cel,cel)}
+    g.fillStyle=sombra?'#05040a':(PAL[ch]||'#f0f');g.fillRect(x0+c*cel,y0+r*cel,cel,cel)}
 }
 let fondo=null,nieblas=[];
 function prepararMundo(){
+  PAL=Object.assign({},PAL_BASE,P.pal||{});const TM=Object.assign({},TEMA_BASE,P.tema||{});
   const H=MH(),c=document.createElement('canvas');c.width=MW*PX;c.height=H*PX;
-  const g=c.getContext('2d'),R=azar(7),B=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x*PX,y*PX,w*PX,h*PX)};
-  // cielo de Tracia con estrellas y luna
-  B(0,0,MW,68,'#0d1024');
-  for(let i=0;i<46;i++)B(Math.floor(R()*MW),Math.floor(R()*60),1,1,R()<.25?'#f3dfa6':'#4a4a7a');
-  for(let dy=-5;dy<=5;dy++){const w=Math.floor(Math.sqrt(25-dy*dy));B(148-w,9+dy,w*2,1,'#ebe3d3')}
-  for(let dy=-5;dy<=5;dy++){const w=Math.floor(Math.sqrt(25-dy*dy));B(151-w,7+dy,w*2,1,'#0d1024')}
-  // colinas y pasto
-  for(let x=0;x<MW;x++){const y=60+Math.round(Math.sin(x*.06)*3+Math.sin(x*.17)*1.5);B(x,y,1,68-y,'#1e2a3a')}
-  B(0,68,MW,3,'#5f9a52');B(0,71,MW,4,'#2f5a3a');
-  for(let x=0;x<MW;x+=3)if(R()<.5)B(x,67,1,1,'#5f9a52');
-  // roca por bloques, cada vez más oscura al bajar
+  const g=c.getContext('2d'),R=azar(7+P.id.length),B=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x*PX,y*PX,w*PX,h*PX)};
+  // cielo con estrellas y luna
+  B(0,0,MW,68,TM.cielo);
+  for(let i=0;i<46;i++)B(Math.floor(R()*MW),Math.floor(R()*60),1,1,R()<.25?TM.estrellas[0]:TM.estrellas[1]);
+  for(let dy=-5;dy<=5;dy++){const w=Math.floor(Math.sqrt(25-dy*dy));B(148-w,9+dy,w*2,1,TM.luna)}
+  for(let dy=-5;dy<=5;dy++){const w=Math.floor(Math.sqrt(25-dy*dy));B(151-w,7+dy,w*2,1,TM.cielo)}
+  // horizonte: colinas, o una ciudad
+  if(TM.ciudad){let x=0;while(x<MW){const w=6+Math.floor(R()*10),hh=10+Math.floor(R()*30);B(x,68-hh,w-1,hh,TM.colinas);for(let k=0;k<4;k++)if(R()<.5)B(x+1+Math.floor(R()*(w-3)),68-hh+2+Math.floor(R()*(hh-4)),1,1,TM.estrellas[0]);x+=w}}
+  else for(let x=0;x<MW;x++){const y=60+Math.round(Math.sin(x*.06)*3+Math.sin(x*.17)*1.5);B(x,y,1,68-y,TM.colinas)}
+  B(0,68,MW,3,TM.pasto[0]);B(0,71,MW,4,TM.pasto[1]);
+  for(let x=0;x<MW;x+=3)if(R()<.5)B(x,67,1,1,TM.pasto[0]);
+  // el subsuelo, cada vez más oscuro al bajar
   for(let y=75;y<H;y+=4){const d=Math.min(1,(y-75)/(H-75));for(let x=0;x<MW;x+=4){const v=R();
-    B(x,y,4,4,mezcla(v<.45?'#2c2540':v<.9?'#332b48':'#3d3456','#0b0912',d*.8));if(R()<.06)B(x+1,y+1,1,1,'#4a4064')}}
-  // paredes de la cueva
+    B(x,y,4,4,mezcla(v<.45?TM.roca[0]:v<.9?TM.roca[1]:TM.roca[2],TM.hondo,d*.8));
+    if(TM.textura==='roca'&&R()<.06)B(x+1,y+1,1,1,TM.pared[1]);
+    if(TM.textura==='arena'&&R()<.12)B(x+Math.floor(R()*4),y+Math.floor(R()*4),1,1,mezcla(TM.camino[0],TM.hondo,d*.7))}
+    if(TM.textura==='agua'&&y%8===3)for(let x=Math.floor(R()*12);x<MW;x+=10+Math.floor(R()*14))B(x,y,3+Math.floor(R()*3),1,mezcla(TM.camino[0],TM.hondo,d*.85));
+    if(TM.textura==='ladrillo'){B(0,y,MW,1,mezcla(TM.pared[0],TM.hondo,d*.5));if(y%8===3)for(let x=(y%16===3?0:4);x<MW;x+=8)B(x,y,1,4,mezcla(TM.pared[0],TM.hondo,d*.5))}}
+  // paredes
   for(let y=75;y<H;y+=2){const l=5+Math.floor(Math.sin(y*.07)*4+R()*4),r=5+Math.floor(Math.cos(y*.05)*4+R()*4);
-    B(0,y,l,2,'#06050a');B(l,y,1,2,'#4a4064');B(MW-r,y,r,2,'#06050a');B(MW-r-1,y,1,2,'#4a4064')}
-  // boca de la cueva
-  B(66,68,28,7,'#06050a');B(64,68,2,7,'#4a4064');B(94,68,2,7,'#4a4064');
+    B(0,y,l,2,TM.pared[0]);B(l,y,1,2,TM.pared[1]);B(MW-r,y,r,2,TM.pared[0]);B(MW-r-1,y,1,2,TM.pared[1])}
+  if(TM.textura==='ladrillo')for(let y=110;y<H;y+=60){const x=y%120<60?9:MW-12;B(x,y,3,5,'#5a3a24');B(x,y-3,3,3,'#f39a4a');B(x+1,y-5,1,2,'#f3dfa6')}
+  // entrada
+  if(TM.boca){B(66,68,28,7,TM.pared[0]);B(64,68,2,7,TM.pared[1]);B(94,68,2,7,TM.pared[1])}
   // camino de piedras entre zonas
   const pts=[ENTRADA,...P.zonas.map((z,i)=>nodo(i))];
   for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/4);
-    for(let j=1;j<n;j++){const x=Math.round(a.x+(b.x-a.x)*j/n),y=Math.round(a.y+(b.y-a.y)*j/n);B(x-1,y,3,2,'#544a6a');B(x-1,y,3,1,'#6e6388')}}
+    for(let j=1;j<n;j++){const x=Math.round(a.x+(b.x-a.x)*j/n),y=Math.round(a.y+(b.y-a.y)*j/n);B(x-1,y,3,2,TM.camino[0]);B(x-1,y,3,1,TM.camino[1])}}
   // pedestales
-  P.zonas.forEach((z,i)=>{const p=nodo(i);B(p.x-19,p.y+2,38,4,'#5a5275');B(p.x-19,p.y+2,38,1,'#8f86ad');B(p.x-17,p.y+6,34,2,'#221c33');B(p.x-14,p.y+8,28,1,'#16121f')});
+  P.zonas.forEach((z,i)=>{const p=nodo(i);B(p.x-19,p.y+2,38,4,TM.pedestal[0]);B(p.x-19,p.y+2,38,1,TM.pedestal[1]);B(p.x-17,p.y+6,34,2,TM.pedestal[2]);B(p.x-14,p.y+8,28,1,mezcla(TM.pedestal[2],'#000000',.4))});
   fondo=c;
   // niebla: una capa por zona, nubes de pixeles
   nieblas=[...P.zonas,null].map((z,i)=>{const w=MW+28,h=ZH+18,n=document.createElement('canvas');n.width=w*PX;n.height=h*PX;const q=n.getContext('2d'),r=azar(100+i*13);
-    q.fillStyle='rgba(8,7,14,.9)';q.fillRect(0,4*PX,n.width,(h-8)*PX);
-    for(let k=0;k<30;k++){const cx=r()*w,cy=4+r()*(h-8),rad=5+r()*12;q.fillStyle=r()<.5?'#262239':r()<.5?'#1c192b':'#302b45';
+    q.fillStyle=TM.nieblaBase;q.fillRect(0,4*PX,n.width,(h-8)*PX);
+    for(let k=0;k<30;k++){const cx=r()*w,cy=4+r()*(h-8),rad=5+r()*12;q.fillStyle=r()<.5?TM.niebla[0]:r()<.5?TM.niebla[1]:TM.niebla[2];
       for(let dy=-Math.floor(rad);dy<=rad;dy++){const ww=Math.floor(Math.sqrt(rad*rad-dy*dy));q.fillRect(Math.floor(cx-ww)*PX,Math.floor(cy+dy)*PX,ww*2*PX,PX)}}
     return n});
 }
@@ -956,7 +1034,8 @@ function cuadro(tm){
     const y0=Math.max(0,Math.floor((-r.top)*s)-4),y1=Math.min(H,Math.ceil((innerHeight-r.top)*s)+4);
     if(y1>y0)escena(g,y0,y1-y0,y0,tm)}
   else if(vista==='canto'){const g=$('c-escena').getContext('2d'),p=nodo(CT.i);escOpt={vis:CT.i+1,heroe:{x:p.x+(p.x<80?34:-34),y:p.y+2}};escena(g,Math.max(0,p.y-66),90,0,tm);escOpt=null}
-  if(!quieto&&(vista==='inicio'||vista==='canto'))raf=requestAnimationFrame(cuadro);
+  else if(vista==='libro'){const g=$('b-escena').getContext('2d'),p=nodo(LT.i);escOpt={vis:LT.i+1,heroe:{x:p.x+(p.x<80?34:-34),y:p.y+2}};escena(g,Math.max(0,p.y-66),90,0,tm);escOpt=null}
+  if(!quieto&&(vista==='inicio'||vista==='canto'||vista==='libro'))raf=requestAnimationFrame(cuadro);
 }
 function arrancar(){if(!raf&&T()&&fondo)raf=requestAnimationFrame(cuadro)}
 // sin animaciones ("reducir movimiento"), el mapa se repinta al desplazarse o cambiar de tamaño
@@ -967,11 +1046,11 @@ addEventListener('resize',()=>arrancar());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;e.stopPropagation();cortarTipeo();mostrar('inicio');renderInicio();entrarMundo()});
 
 function pintarHud(){
-  const t=T();if(!t)return;const w=palabrasTemp(),n=abiertas(),k=porLeer();
+  const t=T();if(!t)return;$('logo-m').textContent=P.titulo;const w=palabrasTemp(),n=abiertas(),k=porLeer();
   $('h-rango').textContent=rango();
   $('h-zona').textContent=n>=NZ()?'Completo':'Zona '+rom(n)+'/'+rom(NZ()-1);
   $('h-xp').style.width=Math.round(avance(w,n)*100)+'%';
-  $('h-faltan').innerHTML=(n<NZ()?`Orfeo necesita <b>${nf(umbral(n)-w)}</b> palabras para llegar a <b>${esc(P.zonas[n].n)}</b>`:`<b>${nf(w)}</b> palabras · recorriste el descenso`)
+  $('h-faltan').innerHTML=(n<NZ()?`${esc(heroeNombre())} necesita <b>${nf(umbral(n)-w)}</b> palabras para llegar a <b>${esc(P.zonas[n].n)}</b>`:`<b>${nf(w)}</b> palabras · recorriste el descenso`)
     +(k?`<br><span style="color:var(--ember)">${k} ${k===1?'canto':'cantos'} sin escuchar: toca el "!" en el mapa</span>`:'')
     +(!k&&fichasNuevas()?`<br><span style="color:var(--ember)">${fichasNuevas()} ${fichasNuevas()===1?'ficha nueva':'fichas nuevas'} en el Códice (menú)</span>`:'');
 }
@@ -1007,12 +1086,12 @@ $('mundo').addEventListener('click',e=>{
     if(i<n){SFX.toque();return abrirCanto(i)}
     SFX.no();return toast(i===n?`Se abre a las ${nf(umbral(i))} palabras de temporada`:'La niebla todavía cubre esta zona')}}
   const fd=FONDO();if(y>fd.y-40&&y<fd.y+30){if(n>=NZ()){SFX.zona();return abrirMenu('premios')}SFX.no();nota(70,0,.6,'sawtooth',.03);return toast('Algo te espera al fondo del descenso…')}
-  const q=posHeroe(t.u0||0);if(Math.hypot(x-q.x,y-q.y+16)<18){SFX.toque();toast(n<NZ()?`Orfeo sigue bajando · faltan ${nf(umbral(n)-palabrasTemp())} palabras`:'Orfeo recorrió todo el descenso')}
+  const q=posHeroe(t.u0||0);if(Math.hypot(x-q.x,y-q.y+16)<18){SFX.toque();toast(n<NZ()?`${heroeNombre()} sigue avanzando · faltan ${nf(umbral(n)-palabrasTemp())} palabras`:`${heroeNombre()} llegó al final`)}
 });
 $('ofrendas').onchange=e=>{const x=e.target.closest('[data-of]');if(!x)return;const t=T();const v=x.value.trim();if(v)t.ofrendas[x.dataset.of]=v;else delete t.ofrendas[x.dataset.of];tocarTemp()};
 $('sonido').onclick=()=>{S.sonido=S.sonido===false;guardarLocal();$('sonido').classList.toggle('on',S.sonido!==false);SFX.toque()};
 $('reiniciar').onclick=async()=>{const r=await mensaje(`<h3>¿Reiniciar la temporada?</h3><p class="sub">La niebla vuelve a cubrir todo el mapa y Orfeo vuelve a la superficie. Tus textos y tus ofrendas no se borran.</p>`,[['no','Cancelar'],['si','Reiniciar','peligro']]);
-  if(r==='si'){S.temporada=nuevaTemp(T());S.temporada.mod=Date.now();guardar();renderInicio();entrarMundo();toast('Vuelves a la superficie.')}};
+  if(r==='si'){S.mundos[P.id]=nuevaTemp(T());S.mundos[P.id].mod=Date.now();guardar();renderInicio();entrarMundo();toast('Vuelves a la superficie.')}};
 
 /* ---------- nueva temporada: ¿qué vas a escribir? ---------- */
 let metaSel=0;
@@ -1061,6 +1140,170 @@ function pintarCodice(){
   t.codiceVisto=[...new Set([...v,...fichasAbiertas().map(f=>f.n)])];tocarTemp();
 }
 
+/* ---------- biblioteca: los ePub del usuario, guardados solo en este dispositivo (IndexedDB) ---------- */
+const LIB={db:null,
+  abrir(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('orfeo-libros',1);r.onupgradeneeded=()=>r.result.createObjectStore('libros');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async op(modo,fn){const db=await this.abrir();return new Promise((res,rej)=>{const tx=db.transaction('libros',modo),q=fn(tx.objectStore('libros'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})},
+  get(id){return this.op('readonly',s=>s.get(id)).catch(()=>null)},
+  put(id,v){return this.op('readwrite',s=>s.put(v,id))},
+  borrar(id){return this.op('readwrite',s=>s.delete(id))},
+  claves(){return this.op('readonly',s=>s.getAllKeys()).catch(()=>[])}
+};
+let LIBROS=new Set();const cacheLibro={};
+async function revisarLibros(){try{LIBROS=new Set(await LIB.claves()||[])}catch(e){LIBROS=new Set()}if($('mundos').classList.contains('on'))pintarMundos()}
+async function libroDe(id){if(!cacheLibro[id])cacheLibro[id]=await LIB.get(id);return cacheLibro[id]}
+
+let jszipP=null;
+function jszip(){return jszipP||(jszipP=new Promise((res,rej)=>{if(window.JSZip)return res(window.JSZip);const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=()=>{jszipP=null;rej(new Error('No se pudo cargar el lector de ePub'))};document.head.appendChild(s)}))}
+// lee el ePub: lista de capítulos (archivo + párrafos), en orden de lectura
+async function leerEpub(file){
+  const JSZip=await jszip(),z=await JSZip.loadAsync(file);
+  const cont=await z.file('META-INF/container.xml').async('string');
+  const opfPath=(cont.match(/full-path="([^"]+)"/)||[])[1];if(!opfPath)throw new Error('ePub sin índice');
+  const base=opfPath.includes('/')?opfPath.replace(/[^/]+$/,''):'';
+  const opf=new DOMParser().parseFromString(await z.file(opfPath).async('string'),'application/xml');
+  const man={};for(const it of opf.getElementsByTagName('item'))man[it.getAttribute('id')]=it.getAttribute('href');
+  const tit=opf.getElementsByTagName('dc:title')[0]||opf.getElementsByTagNameNS('*','title')[0];
+  const caps=[];
+  for(const r of opf.getElementsByTagName('itemref')){
+    const href=man[r.getAttribute('idref')];if(!href)continue;
+    const f=z.file(base+decodeURIComponent(href))||z.file(base+href);if(!f)continue;
+    const doc=new DOMParser().parseFromString(await f.async('string'),'text/html');
+    for(const x of doc.querySelectorAll('sup,script,style'))x.remove();
+    const ps=[];
+    for(const el of doc.body.querySelectorAll('h1,h2,h3,h4,p,blockquote>p,div.poema p,li')){
+      // fuera los números de nota pegados a las palabras («vivía25» → «vivía»)
+      const t=el.textContent.replace(/\s+/g,' ').trim().replace(/([A-Za-zÁÉÍÓÚÑáéíóúñü.,;:!?»”)])(\d{1,3})(?=[\s.,;:!?»”)]|$)/g,'$1');if(!t)continue;
+      ps.push(/^H/.test(el.tagName)?'#'+t:t);
+    }
+    caps.push({f:href.split('/').pop(),ps,w:ps.reduce((n,p)=>n+p.split(' ').length,0)});
+  }
+  return{titulo:tit?tit.textContent.trim():file.name,caps};
+}
+// reparte el libro en las zonas del mundo: por archivo si coincide la edición; si no, por extensión
+function repartir(M,lib){
+  const porArchivo=new Map(lib.caps.map(c=>[c.f,c]));
+  const pedidos=M.zonas.flatMap(z=>z.f||[]),hallados=pedidos.filter(f=>porArchivo.has(f)).length;
+  if(pedidos.length&&hallados/pedidos.length>.8)
+    return{ajuste:'exacto',zonas:M.zonas.map(z=>(z.f||[]).flatMap(f=>porArchivo.has(f)?porArchivo.get(f).ps:[]))};
+  const cuerpo=lib.caps.filter(c=>c.w>=300),tot=cuerpo.reduce((n,c)=>n+c.w,0),zonas=M.zonas.map(()=>[]);let acc=0;
+  for(const c of cuerpo){const k=Math.min(M.zonas.length-1,Math.floor(acc/tot*M.zonas.length));zonas[k].push(...c.ps);acc+=c.w}
+  return{ajuste:'proporcional',zonas};
+}
+let mundoCarga=null;
+function pedirEpub(id){if(activa())return toast('Termina tu sesión antes de cargar un libro');mundoCarga=id;$('epub-in').value='';$('epub-in').click()}
+$('epub-in').addEventListener('change',async()=>{
+  const file=$('epub-in').files[0],M=MUNDOS.find(m=>m.id===mundoCarga);if(!file||!M)return;
+  toast('Leyendo el libro…');
+  try{
+    const lib=await leerEpub(file);
+    const clave=(M.libro&&M.libro.clave||'').toLowerCase();
+    if(clave&&!lib.titulo.toLowerCase().includes(clave)){
+      const r=await mensaje(`<h3>¿Es este el libro?</h3><p class="sub">El archivo se llama «${esc(lib.titulo)}», y este mundo es para ${esc(M.obra)}. Si lo cargas igual, se repartirá por extensión.</p>`,[['no','Cancelar'],['si','Cargar igual','pri']]);
+      if(r!=='si')return;
+    }
+    const rep=repartir(M,lib);
+    if(!rep.zonas.some(z=>z.length))throw new Error('No encontré texto en el ePub');
+    const v={titulo:lib.titulo,archivo:file.name,fecha:Date.now(),ajuste:rep.ajuste,zonas:rep.zonas};
+    await LIB.put(M.id,v);cacheLibro[M.id]=v;LIBROS.add(M.id);
+    SFX.zona();toast(rep.ajuste==='exacto'?`Libro cargado: ${lib.titulo}`:`Libro cargado (repartido por extensión): ${lib.titulo}`);
+    pintarMundos();
+  }catch(e){mensaje(`<h3>No pude leer el libro</h3><p class="sub">${esc(e.message||String(e))}. Revisa que sea un archivo .epub sin protección DRM.</p>`,[['ok','Entendido','pri']])}
+});
+
+/* ---------- selector de mundos ---------- */
+function abrirMundos(){SFX.toque();pintarMundos();$('menu').classList.remove('on');$('mundos').classList.add('on')}
+function pintarMundos(){
+  const grupos=[['cuento','Para escribir cuentos'],['novela','Para escribir novelas']];
+  $('mundos-lista').innerHTML=grupos.map(([tipo,nombre])=>{
+    const ms=MUNDOS.filter(m=>(m.tipo||'cuento')===tipo);if(!ms.length)return'';
+    return `<div class="wgrupo">${nombre}</div>`+ms.map(m=>{
+      const t=S.mundos&&S.mundos[m.id],w=t?vivas().filter(s=>s.temp===t.clave&&s.cerrada).reduce((n,s)=>n+(s.palabras||0),0):0;
+      const actual=m===P,necesita=m.modo==='libro',tiene=LIBROS.has(m.id);
+      return `<div class="wcarta ${actual?'on':''}"><canvas width="72" height="72" data-w="${esc(m.id)}"></canvas><div>
+        <h4>${esc(m.titulo)}</h4><div class="wobra">${esc(m.obra)} · ${esc(m.autor)}${m.traductor?` · trad. ${esc(m.traductor)}`:''}</div>
+        <div class="west">${m.zonas.length} zonas${t&&t.meta?` · meta <b>${nf(t.meta)}</b>`:''}${w?` · <b>${nf(w)}</b> palabras`:''}</div>
+        ${necesita?`<div class="west ${tiene?'ok':''}">${tiene?'Libro cargado en este dispositivo':'Necesita tu ePub para leer los cantos'}</div>`:''}
+        <div class="wbtns">${actual?'<button type="button" class="pxbtn pri" disabled>Jugando</button>':`<button type="button" class="pxbtn pri" data-jugar="${esc(m.id)}">Jugar</button>`}
+          ${necesita?`<button type="button" class="pxbtn" data-epub="${esc(m.id)}">${tiene?'Cambiar ePub':'Cargar ePub'}</button>`:''}</div>
+      </div></div>`}).join('')}).join('');
+  for(const c of $('mundos-lista').querySelectorAll('canvas[data-w]')){
+    const m=MUNDOS.find(x=>x.id===c.dataset.w),g=c.getContext('2d'),tm=Object.assign({},TEMA_BASE,m.tema||{}),palAnt=PAL;
+    g.fillStyle=tm.roca[1];g.fillRect(0,0,72,72);g.fillStyle=tm.cielo;g.fillRect(0,0,72,22);g.fillStyle=tm.pasto[0];g.fillRect(0,22,72,3);
+    PAL=Object.assign({},PAL_BASE,m.pal||{});const Pa=P;P=m;sprite(g,m.zonas[0].s,22,66,2,false);sprite(g,m.heroe,52,66,2,false);P=Pa;PAL=palAnt;
+  }
+}
+$('mundos-lista').addEventListener('click',e=>{
+  const j=e.target.closest('[data-jugar]'),ep=e.target.closest('[data-epub]');
+  if(j)cambiarMundo(j.dataset.jugar);else if(ep)pedirEpub(ep.dataset.epub);
+});
+$('mundos-b').onclick=abrirMundos;
+$('mundos-x').onclick=()=>{SFX.toque();$('mundos').classList.remove('on')};
+$('mundos').addEventListener('click',e=>{if(e.target.id==='mundos')$('mundos').classList.remove('on')});
+function cambiarMundo(id){
+  const m=MUNDOS.find(x=>x.id===id);if(!m||m===P)return;
+  if(activa())return toast('Termina tu sesión antes de cambiar de mundo');
+  P=m;S.mundo=id;anim=null;heroeU=null;chispas=[];
+  prepararMundo();asegurarTemp();guardar();
+  const cv=$('mundo');cv.width=MW*PX;cv.height=MH()*PX;
+  $('mundos').classList.remove('on');SFX.zona();
+  renderInicio();entrarMundo();
+}
+
+/* ---------- lector de novela: el párrafo del centro se enfoca, los demás se desenfocan ---------- */
+const LT={i:0,ps:[],tops:[],k:0,raf:0,guardar:0};
+async function abrirLibro(i){
+  if(activa())return mensaje(`<h3>Todavía no</h3><p class="sub">Tienes una sesión en curso. La lectura llega cuando terminas de escribir, nunca mientras.</p>`,[['ok','Entendido','pri']]);
+  const t=T(),z=P.zonas[i];LT.i=i;
+  if(!t.leidas.includes(i)){t.leidas.push(i);tocarTemp()}
+  const cv=$('b-escena');if(cv.width!==MW*PX){cv.width=MW*PX;cv.height=90*PX}
+  $('b-num').textContent=`${rom(i)} · ${z.n}`;$('b-zona').textContent=`Zona ${rom(i)} de ${rom(NZ()-1)}`;$('b-tit').textContent=z.n;
+  $('b-fin').hidden=true;$('b-texto').innerHTML='';
+  mostrar('libro');
+  const lib=await libroDe(P.id),ps=lib&&lib.zonas[i]||[];
+  if(!ps.length){
+    $('b-texto').innerHTML=`<div class="falta">${P.entrada&&i===0?esc(P.entrada)+'<br><br>':''}Para leer esta zona necesitas tu ePub de ${esc(P.obra)}. Se lee y se guarda solo en este dispositivo.<br><br><button type="button" class="pxbtn pri" id="b-cargar">Cargar ePub</button></div>`;
+    $('b-cargar').onclick=()=>pedirEpub(P.id);finLibro();return;
+  }
+  // si son versos (líneas cortas, como la Odisea), van juntos como un poema
+  const txt=ps.filter(p=>p[0]!=='#'),media=txt.reduce((n,p)=>n+p.split(' ').length,0)/Math.max(1,txt.length);
+  $('b-texto').classList.toggle('verso',media<14);
+  $('b-texto').innerHTML=ps.map((p,k)=>p[0]==='#'?`<h3 data-k="${k}">${esc(p.slice(1))}</h3>`:`<p data-k="${k}">${esc(p)}</p>`).join('');
+  LT.ps=[...$('b-texto').children];finLibro();medirLibro();
+  const k=(t.lect&&t.lect[i])||0,sc=$('l-scroll');
+  requestAnimationFrame(()=>{if(k&&LT.ps[k])centrarParrafo(k,false);else sc.scrollTop=0;enfocar()});
+}
+function medirLibro(){const sc=$('l-scroll');LT.tops=LT.ps.map(p=>p.offsetTop+p.offsetHeight/2)}
+function centrarParrafo(k,suave){const sc=$('l-scroll'),p=LT.ps[k];if(!p)return;sc.scrollTo({top:p.offsetTop+p.offsetHeight/2-sc.clientHeight/2,behavior:suave&&!quieto?'smooth':'auto'})}
+// el párrafo más cercano al centro queda nítido; los demás se desenfocan según la distancia
+function enfocar(){
+  LT.raf=0;const sc=$('l-scroll'),c=sc.scrollTop+sc.clientHeight/2;if(!LT.ps.length)return;
+  let lo=0,hi=LT.tops.length-1;while(lo<hi){const m=(lo+hi)>>1;if(LT.tops[m]<c)lo=m+1;else hi=m}
+  if(lo>0&&Math.abs(LT.tops[lo-1]-c)<Math.abs(LT.tops[lo]-c))lo--;
+  const desde=Math.max(0,Math.min(LT.k,lo)-8),hasta=Math.min(LT.ps.length,Math.max(LT.k,lo)+9);
+  for(let j=desde;j<hasta;j++){const d=Math.abs(j-lo),p=LT.ps[j];p.style.filter=d?`blur(${Math.min(3,d*.9)}px)`:'none';p.style.opacity=d?Math.max(.25,1-d*.22):1}
+  LT.k=lo;
+  const max=sc.scrollHeight-sc.clientHeight;$('b-prog').style.width=(max>0?Math.min(100,sc.scrollTop/max*100):100)+'%';
+  clearTimeout(LT.guardar);LT.guardar=setTimeout(()=>{const t=T();if(!t)return;t.lect=t.lect||{};if(t.lect[LT.i]!==lo){t.lect[LT.i]=lo;tocarTemp()}},800);
+}
+$('l-scroll').addEventListener('scroll',()=>{if(!LT.raf)LT.raf=requestAnimationFrame(enfocar)},{passive:true});
+addEventListener('resize',()=>{if(vista==='libro'){medirLibro();enfocar()}});
+// tocar el texto lleva al párrafo siguiente
+$('b-texto').addEventListener('click',e=>{if(e.target.closest('button,a'))return;if(LT.k+1<LT.ps.length)centrarParrafo(LT.k+1,true)});
+document.addEventListener('keydown',e=>{if(vista!=='libro')return;if(e.key===' '||e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();if(LT.k+1<LT.ps.length)centrarParrafo(LT.k+1,true)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();if(LT.k>0)centrarParrafo(LT.k-1,true)}});
+function finLibro(){
+  const n=abiertas(),i=LT.i,z=P.zonas[i],fz=(P.codice||[]).filter(f=>f.z===i).length,of=T().ofrendas[i];
+  $('b-fin').hidden=false;
+  $('b-nota').innerHTML=(of?`<span class="px">Tu ofrenda</span><p style="color:var(--gold)">${esc(of)}</p><br>`:'')+(z.nota?`<span class="px">Lo que acabas de leer</span><p>${esc(z.nota)}</p>`:'');
+  $('b-botones').innerHTML=(i+1<n?`<button type="button" class="pxbtn pri" data-c="sig">Siguiente zona</button>`:'')
+    +`<button type="button" class="pxbtn ${i+1<n?'':'pri'}" data-c="mapa">Volver al mapa</button>`
+    +(fz?`<button type="button" class="pxbtn" data-c="codice">Códice · ${fz}</button>`:'');
+  $('b-firma').innerHTML=`${esc(P.autor)} · ${esc(P.obra)}${P.traductor?` · trad. ${esc(P.traductor)}`:''}<br>Leído desde tu ePub · se guarda solo en este dispositivo`;
+}
+$('b-botones').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;e.stopPropagation();SFX.toque();
+  if(b.dataset.c==='sig')abrirLibro(LT.i+1);else{mostrar('inicio');renderInicio();entrarMundo();if(b.dataset.c==='codice')abrirMenu('codice')}};
+
 /* ---------- menú de pausa ---------- */
 function abrirMenu(tab){SFX.toque();pintarMapa();pestana(tab||'premios');$('menu').classList.add('on')}
 function pestana(t){for(const b of document.querySelectorAll('.mt'))b.classList.toggle('on',b.dataset.t===t);for(const c of document.querySelectorAll('.mt-c'))c.hidden=c.dataset.c!==t;if(t==='codice')pintarCodice()}
@@ -1081,6 +1324,7 @@ function partir(p){
 }
 const CT={i:0,fr:[],k:-1,tip:null,lleno:true};
 function abrirCanto(i){
+  if(P.modo==='libro')return abrirLibro(i);
   if(activa())return mensaje(`<h3>Todavía no</h3><p class="sub">Tienes una sesión en curso. Los cantos se escuchan cuando terminas de escribir, nunca mientras.</p>`,[['ok','Entendido','pri']]);
   const t=T(),z=P.zonas[i];cortarTipeo();
   CT.i=i;CT.k=-1;CT.fr=[];
@@ -1207,13 +1451,14 @@ async function sincronizar(){
     const remotas=Array.isArray(rd.sesiones)?rd.sesiones:[];
     S.sesiones=fusionar(S.sesiones,remotas);
     // temporada: gana la modificada más recientemente; los libros de temporada se suman
-    if(rd.temporada&&(!S.temporada||(rd.temporada.mod||0)>(S.temporada.mod||0)))S.temporada=rd.temporada;
+    const rm=Object.assign({},rd.mundos||{});if(rd.temporada&&!rm[rd.temporada.id])rm[rd.temporada.id]=rd.temporada;
+    S.mundos=S.mundos||{};for(const id in rm)if(!S.mundos[id]||(rm[id].mod||0)>(S.mundos[id].mod||0))S.mundos[id]=rm[id];
     asegurarTemp();
     if(Array.isArray(rd.hechas)){S.hechas=S.hechas||[];for(const h of rd.hechas)if(!S.hechas.some(x=>x.clave===h.clave))S.hechas.push(h)}
     if(cur){const i=S.sesiones.findIndex(s=>s.id===cur.id);if(i>=0)S.sesiones[i]=cur}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     if(vista==='inicio'&&!$('capa-msg').classList.contains('on'))renderInicio();
-    if(JSON.stringify(S.sesiones)!==JSON.stringify(remotas)||JSON.stringify(S.temporada||null)!==JSON.stringify(rd.temporada||null)||JSON.stringify(S.hechas||[])!==JSON.stringify(rd.hechas||[])){
+    if(JSON.stringify(S.sesiones)!==JSON.stringify(remotas)||JSON.stringify(S.mundos||{})!==JSON.stringify(rd.mundos||{})||JSON.stringify(S.hechas||[])!==JSON.stringify(rd.hechas||[])){
       const {error}=await sb.from('orfeo').upsert({user_id:uid,data:S,actualizado:Date.now(),updated_at:new Date().toISOString()});
       if(error)throw error;
     }
@@ -1231,7 +1476,8 @@ function sesion(s){
 }
 async function conectar(){
   try{const c=localStorage.getItem(KEY);if(c){const x=JSON.parse(c);if(x&&Array.isArray(x.sesiones))S=x}}catch(e){}
-  asegurarTemp();
+  {const m=MUNDOS.find(x=>x.id===S.mundo);if(m&&m!==P){P=m;prepararMundo()}}
+  asegurarTemp();revisarLibros();
   durSel=DUR.includes(S.dur)?S.dur:15;
   pintarAccion();renderInicio();setTimeout(entrarMundo,60);
   for(const x of vivas())if(!x.cerrada&&x.pausa!=null)reanudar(x); // sesiones de la versión con pausa

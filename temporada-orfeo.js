@@ -2,7 +2,8 @@
 // Texto: Virgilio, Geórgicas, libro IV, trad. de Eugenio de Ochoa (dominio público).
 // Transcripción tomada de Wikisource (CC BY-SA 4.0).
 // Cada zona se abre a una proporción de la meta: u indica la forma de la curva (la última zona = la meta).
-window.ORFEO_TEMPORADA = {
+(window.ORFEO_MUNDOS = window.ORFEO_MUNDOS || []).push({
+  tipo: 'cuento', modo: 'dialogo',
   id: 'descenso-de-orfeo',
   titulo: 'El descenso de Orfeo',
   obra: 'Geórgicas, libro IV',
@@ -44,6 +45,7 @@ window.ORFEO_TEMPORADA = {
   pal: { k:'#07060b', d:'#1b1829', s:'#3b3552', S:'#6b6185', l:'#8f86ad', g:'#d9bf86', G:'#f3dfa6', w:'#ebe3d3', W:'#ffffff',
          r:'#e9573f', R:'#8f2a1e', b:'#1f3d63', B:'#4f86b8', c:'#9fd0ee', n:'#2f5a3a', N:'#5f9a52', h:'#e0b38a', H:'#b07e57',
          o:'#5a3a24', e:'#a9c3d6', E:'#dce9f2', p:'#4a3a6b' },
+  heroeNombre: 'Orfeo', verbos: ['Bajar al Hades', 'Seguir bajando'],
   heroe: 'orfeo',
   fondo: { n: 'El trono de Hades', s: 'trono' }, // lo que espera al final, siempre bajo la niebla
   sprites: {
@@ -243,4 +245,4 @@ window.ORFEO_TEMPORADA = {
       'Menospreciadas de él, por efecto de aquel tan grande amor, las mujeres de los Cicones despedazaron al mancebo en medio de los sacrificios de los dioses y de las nocturnas orgías de Baco y esparcieron sus miembros por los campos, y aun cuando ya el Hebro eagrio arrastraba entre sus ondas su cabeza, arrancada del alabastrino cuello, todavía su voz, todavía su helada lengua iba clamando con desfallecido aliento: ¡Oh Eurídice, oh mísera Eurídice!, y ¡Eurídice, Eurídice! repetían en toda su extensión las márgenes del río.'
     ]}
   ]
-};
+});
