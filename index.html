@@ -324,6 +324,7 @@ h1 i{color:var(--ember);font-style:normal}
 .spanel{max-height:92dvh;overflow-y:auto}
 .spanel h3{margin:6px 0 4px}
 .s-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}
+.s-pre{display:contents}
 .s-op{text-align:left;padding:10px;border:2px solid #3b3552;background:#1b1829;border-radius:2px;display:block;cursor:pointer}
 .s-op b{display:block;font-family:'Press Start 2P',monospace;font-size:9px;font-weight:400;line-height:1.5;color:var(--paper)}
 .s-op span{font-family:'VT323',monospace;font-size:20px;color:var(--dim)}
@@ -548,22 +549,20 @@ h1 i{color:var(--ember);font-style:normal}
 <div class="capa setup" id="setup"><div class="panel spanel">
   <div class="px" style="color:var(--dim)" id="s-sup">Nueva temporada</div>
   <h3 id="s-titulo"></h3>
-  <p class="sub">¿Qué vas a escribir en este descenso? Las zonas se reparten hasta tu meta.</p>
+  <p class="sub" id="s-pide">¿Qué vas a escribir? Las zonas se reparten hasta tu meta.</p>
   <div class="s-ops" id="s-ops">
-    <button type="button" class="s-op" data-m="2000"><b>Un cuento</b><span>2.000 palabras</span></button>
-    <button type="button" class="s-op" data-m="20000"><b>Novela corta</b><span>20.000 palabras</span></button>
-    <button type="button" class="s-op" data-m="50000"><b>Una novela</b><span>50.000 palabras</span></button>
-    <label class="s-op s-otro"><b>Otra meta</b><span><input id="s-num" type="number" inputmode="numeric" min="50" max="500000" placeholder="10000"> palabras</span></label>
+    <div class="s-pre" id="s-pre"></div>
+    <label class="s-op s-otro"><b>Otra meta</b><span><input id="s-num" type="number" inputmode="numeric"> palabras</span></label>
   </div>
   <label class="px" for="s-proy">Nombre del proyecto (opcional)</label>
-  <input id="s-proy" maxlength="60" placeholder="El cuento de la ruta 48">
+  <input id="s-proy" maxlength="60">
   <p class="sub s-vista" id="s-vista"></p>
   <div class="btns"><button type="button" class="btn pri" id="s-ok">Comenzar el descenso</button><button type="button" class="btn" id="s-no" hidden>Cancelar</button></div>
 </div></div>
 <div class="capa mundos" id="mundos"><div class="mpanel wpanel">
   <div class="mtabs"><span class="px wtit">Elige tu mundo</span><button type="button" class="mcerrar" id="mundos-x" aria-label="Cerrar">✕</button></div>
   <div class="mt-c">
-    <p class="vt msub">Cada mundo guarda su propio progreso. Los de novela necesitan tu ePub: se lee y se guarda solo en este dispositivo.</p>
+    <p class="vt msub">Cada mundo guarda su propio progreso. Los que se leen de un libro necesitan tu ePub: se lee y se guarda solo en este dispositivo.</p>
     <div id="mundos-lista"></div>
   </div>
   <input type="file" id="epub-in" accept=".epub,application/epub+zip" hidden>
@@ -1079,7 +1078,7 @@ function pintarHud(){
 // vuelve al mundo: si hay zonas nuevas, la niebla se abre y Orfeo camina hasta donde llegaste
 function entrarMundo(){
   const t=T();if(!t||vista!=='inicio')return;
-  if(!t.meta&&!activa())setTimeout(()=>pedirMeta(false),400);
+  if(!activa()&&(!t.meta||!enRango(t.meta)))setTimeout(()=>pedirMeta(!!t.meta),400);
   const cv=$('mundo');if(cv.height!==MH()*PX){cv.width=MW*PX;cv.height=MH()*PX}
   pintarHud();
   const va=animarSiToca(),y=(va?nodo(Math.max(0,Math.min(NZ()-1,anim.desde))).y:posHeroe(t.u0||0).y);
@@ -1132,21 +1131,29 @@ function pintarExtra(){
 
 /* ---------- nueva temporada: ¿qué vas a escribir? ---------- */
 let metaSel=0;
+// relatos cortos y relatos largos: cada grupo de mundos tiene sus propias metas
+const RANGO={cuento:{min:300,max:15000,pre:[[1000,'Microrrelato'],[3000,'Un cuento'],[8000,'Relato largo']],ej:5000},
+  novela:{min:15000,max:300000,pre:[[20000,'Novela corta'],[50000,'Una novela'],[90000,'Novela larga']],ej:60000}};
+const rangoP=()=>RANGO[P.tipo==='novela'?'novela':'cuento'];
+const enRango=m=>{const r=rangoP();return m>=r.min&&m<=r.max};
 function pedirMeta(editar){
   const t=T();if(!t||$('setup').classList.contains('on'))return;
   metaSel=t.meta||0;
   $('s-sup').textContent=editar?'Cambiar la meta':'Nueva temporada';
-  $('s-titulo').textContent=P.titulo;
+  $('s-titulo').textContent=P.titulo;$('s-pide').textContent=P.tipo==='novela'?'Mundo de relato largo: ¿qué novela vas a escribir? Las zonas se reparten hasta tu meta.':'Mundo de relato corto: ¿qué relato vas a escribir? Las zonas se reparten hasta tu meta.';
   $('s-proy').value=t.proyecto||'';
-  $('s-num').value=metaSel&&![2000,20000,50000].includes(metaSel)?metaSel:'';
+  const R=rangoP();if(metaSel&&!enRango(metaSel))metaSel=0;
+  $('s-pre').innerHTML=R.pre.map(([m,n])=>`<button type="button" class="s-op" data-m="${m}"><b>${n}</b><span>${nf(m)} palabras</span></button>`).join('');
+  $('s-num').min=R.min;$('s-num').max=R.max;$('s-num').placeholder=R.ej;
+  $('s-num').value=metaSel&&!R.pre.some(x=>x[0]===metaSel)?metaSel:'';
   $('s-ok').textContent=editar?'Guardar':'Comenzar el descenso';$('s-no').hidden=!editar;
   pintarSetup();$('menu').classList.remove('on');$('setup').classList.add('on');
 }
 function pintarSetup(){
-  const num=parseInt($('s-num').value,10);if($('s-num').value&&num>=50)metaSel=num;
+  const R=rangoP(),num=parseInt($('s-num').value,10);if($('s-num').value)metaSel=num||0;
   for(const b of document.querySelectorAll('.s-op'))b.classList.toggle('on',b.dataset.m?+b.dataset.m===metaSel:!!$('s-num').value&&metaSel===num);
-  const ok=metaSel>=50;$('s-ok').disabled=!ok;
-  if(!ok){$('s-vista').textContent='Elige una meta para ver cómo se reparte el descenso.';return}
+  const ok=enRango(metaSel);$('s-ok').disabled=!ok;
+  if(!ok){$('s-vista').textContent=$('s-num').value?`En este mundo de relato ${P.tipo==='novela'?'largo':'corto'}, la meta va de ${nf(R.min)} a ${nf(R.max)} palabras.`:'Elige una meta para ver cómo se reparte el camino.';return}
   const us=umbrales(metaSel),cum=(P.cumbre||NZ())-1;
   $('s-vista').innerHTML=`La primera zona llega a las <b>${nf(us[0])}</b> palabras, ${esc(P.zonas[cum].n)} a las <b>${nf(us[cum])}</b> y el final a las <b>${nf(us[NZ()-1])}</b>.`;
 }
@@ -1155,7 +1162,7 @@ $('s-num').addEventListener('input',pintarSetup);
 $('s-num').addEventListener('focus',()=>{if($('s-num').value)pintarSetup()});
 $('s-no').onclick=()=>{$('setup').classList.remove('on')};
 $('s-ok').onclick=()=>{
-  const t=T();if(!t||metaSel<50)return;
+  const t=T();if(!t||!enRango(metaSel))return;
   // lo ya ganado no se pierde: las zonas abiertas quedan abiertas
   if(t.meta)t.piso=Math.max(t.piso||0,abiertas());
   t.meta=metaSel;t.proyecto=$('s-proy').value.trim();
@@ -1255,7 +1262,7 @@ $('epub-in').addEventListener('change',async()=>{
 /* ---------- selector de mundos ---------- */
 function abrirMundos(){SFX.toque();pintarMundos();$('menu').classList.remove('on');$('mundos').classList.add('on')}
 function pintarMundos(){
-  const grupos=[['cuento','Para escribir cuentos'],['novela','Para escribir novelas']];
+  const grupos=[['cuento','Relatos cortos · de 300 a 15.000 palabras'],['novela','Relatos largos · de 15.000 palabras en adelante']];
   $('mundos-lista').innerHTML=grupos.map(([tipo,nombre])=>{
     const ms=MUNDOS.filter(m=>(m.tipo||'cuento')===tipo);if(!ms.length)return'';
     return `<div class="wgrupo">${nombre}</div>`+ms.map(m=>{
