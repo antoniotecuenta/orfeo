@@ -400,7 +400,10 @@ h1 i{color:var(--ember);font-style:normal}
 /* columna izquierda (computadora): lo que te espera */
 .pextra{display:none}
 @media (min-width:1100px){
-  .pextra{display:none}
+  .pextra{display:flex;flex:1;min-height:0;align-items:center;justify-content:center;padding-bottom:var(--acc,300px)}
+  .retrato{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%;min-height:0}
+  .retrato canvas{width:min(200px,100%);height:auto;max-height:calc(100% - 40px);aspect-ratio:1;image-rendering:pixelated;border:2px solid #3b3552;box-shadow:0 0 0 2px #07060b,0 6px 0 #07060b;min-height:0}
+  .ret-n{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--gold)}
   .px-sig{margin-top:6px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border:2px solid #3b3552;background:#1b1829;padding:10px;margin-bottom:12px}
   .px-sig canvas{width:64px;height:64px;image-rendering:pixelated;opacity:.75}
   .px-sig em{display:block;font-style:normal;font-family:'VT323',monospace;font-size:18px;color:var(--dim);margin-top:4px}
@@ -1124,10 +1127,17 @@ $('reiniciar').onclick=async()=>{const r=await mensaje(`<h3>¿Reiniciar la tempo
 
 function pintarExtra(){
   const t=T();if(!t||!matchMedia('(min-width:1100px)').matches)return;
-  // solo lo que te espera: la próxima zona y, si la anotaste, su premio
-  const w=palabrasTemp(),n=abiertas(),z=P.zonas[n],of=z&&t.ofrendas[n];
-  $('pextra').innerHTML=z?`<div class="px-sig"><canvas width="64" height="64" id="px-c"></canvas><div><div class="px">Siguiente zona</div><b>${esc(z.n)}</b><span>faltan ${nf(umbral(n)-w)}</span>${of?`<em>Premio: ${esc(of)}</em>`:''}</div></div>`:'';
-  if(z){const g=$('px-c').getContext('2d');sprite(g,z.s,32,62,4,false)}
+  $('top').style.setProperty('--acc',($('accion').offsetHeight+16)+'px');
+  // retrato del héroe del mundo, como la ficha de un personaje
+  if(!$('ret'))$('pextra').innerHTML='<div class="retrato"><canvas id="ret" width="128" height="128"></canvas><div class="ret-n" id="ret-n"></div></div>';
+  const g=$('ret').getContext('2d'),tm=Object.assign({},TEMA_BASE,P.tema||{}),R=azar(3+P.id.length);
+  g.fillStyle=tm.cielo;g.fillRect(0,0,128,128);
+  for(let i=0;i<28;i++){g.fillStyle=R()<.3?tm.estrellas[0]:tm.estrellas[1];g.fillRect(Math.floor(R()*32)*4,Math.floor(R()*20)*4,4,4)}
+  g.fillStyle=tm.colinas;for(let x=0;x<128;x+=4){const y=84+Math.round(Math.sin(x*.05)*4);g.fillRect(x,y,4,104-y)}
+  g.fillStyle=tm.pasto[0];g.fillRect(0,104,128,4);g.fillStyle=tm.pasto[1];g.fillRect(0,108,128,20);
+  g.fillStyle='rgba(5,4,10,.45)';g.fillRect(34,104,60,4);
+  sprite(g,P.heroe,64,106,4,false);
+  $('ret-n').textContent=heroeNombre();
 }
 
 /* ---------- nueva temporada: ¿qué vas a escribir? ---------- */
