@@ -1,5 +1,5 @@
 // Orfeo: funciona sin internet. La página se pide primero a la red; si no hay, sale de la caché.
-const CACHE = 'orfeo-v15';
+const CACHE = 'orfeo-v16';
 const BASE = ['./', 'index.html', 'config.js', 'supabase.js', 'temporada-orfeo.js', 'mundo-odisea.js', 'mundo-dracula.js', 'mundo-carl.js', 'mundo-piedra-lunar.js', 'mundo-tiffany.js', 'mundo-pascual.js', 'mundo-ventisca.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

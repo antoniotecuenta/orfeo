@@ -323,14 +323,17 @@ h1 i{color:var(--ember);font-style:normal}
 .setup{align-items:center!important;z-index:35}
 .spanel{max-height:92dvh;overflow-y:auto}
 .spanel h3{margin:6px 0 4px}
-.s-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}
+.s-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:12px 0 8px}
 .s-pre{display:contents}
-.s-op{text-align:left;padding:10px;border:2px solid #3b3552;background:#1b1829;border-radius:2px;display:block;cursor:pointer}
+.s-op{text-align:left;padding:10px 12px;border:2px solid #3b3552;background:#1b1829;border-radius:2px;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0;min-height:84px;cursor:pointer}
+.panel label.s-op{display:flex;margin:0;color:inherit}
+.s-op span{white-space:nowrap}
 .s-op b{display:block;font-family:'Press Start 2P',monospace;font-size:9px;font-weight:400;line-height:1.5;color:var(--paper)}
-.s-op span{font-family:'VT323',monospace;font-size:20px;color:var(--dim)}
+.s-op span{display:flex;align-items:center;gap:6px;height:30px;font-family:'VT323',monospace;font-size:20px;line-height:1;color:var(--dim)}
 .s-op.on{border-color:var(--gold)}
 .s-op.on b{color:var(--gold)}
-.s-op input{width:84px;background:#0d0b14;border:1px solid #3b3552;padding:2px 6px;font-family:'VT323',monospace;font-size:20px;color:var(--paper)}
+.s-op input{flex:1;min-width:0;width:0;max-width:90px;height:30px;margin:0;background:#0d0b14;border:1px solid #3b3552;padding:0 6px;font-family:'VT323',monospace;font-size:20px;line-height:1;color:var(--paper);-moz-appearance:textfield}
+.s-op input::-webkit-inner-spin-button,.s-op input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #s-proy{width:100%;background:#1b1829;border:2px solid #3b3552;padding:8px 10px;font-family:'VT323',monospace;font-size:22px;margin-top:6px}
 .s-vista{margin:12px 0 14px;color:var(--dim)}
 .s-vista b{color:var(--gold);font-weight:400}
@@ -376,6 +379,23 @@ h1 i{color:var(--ember);font-style:normal}
 .wcarta .west.ok{color:#7fbf6f}
 .wbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .wbtns .pxbtn{min-height:38px;font-size:8px;padding:8px 10px}
+.w-portada{display:none;text-align:center;padding:26px 12px 6px}
+.w-portada .w-logo{font-family:'Press Start 2P',monospace;font-size:clamp(26px,8vw,40px);color:var(--gold);text-shadow:0 4px 0 #6b4a2e,0 0 24px rgba(232,192,120,.25)}
+.w-portada .w-sub{font-family:'VT323',monospace;font-size:22px;color:var(--dim);margin-top:14px}
+.w-portada .w-elige{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--paper);margin-top:22px;animation:parpadeo 1.2s steps(2) infinite}
+@keyframes parpadeo{50%{opacity:.35}}
+.mundos.portada{background:#07060b radial-gradient(circle at 50% 0,#1a1530,#07060b 70%);padding:0;z-index:40}
+.mundos.portada .wpanel{max-width:none;width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;background:transparent}
+.mundos.portada .mtabs{display:none}
+.mundos.portada .w-portada{display:block}
+.mundos.portada .wpanel{overflow-y:auto}
+.mundos.portada .mt-c{overflow:visible;max-width:1040px;margin:0 auto;width:100%;padding-bottom:40px}
+.mundos.portada .msub{text-align:center}
+@media (min-width:900px){
+  .mundos.portada .wlista{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:stretch}
+  .mundos.portada .wlista .wgrupo{grid-column:1/-1}
+  .mundos.portada .wcarta{margin:0}
+}
 /* lector de novela */
 #v-libro{position:fixed;inset:0;background:#0b0912;overflow:hidden}
 #v-libro.on{display:flex;flex-direction:column}
@@ -572,9 +592,10 @@ h1 i{color:var(--ember);font-style:normal}
 </div></div>
 <div class="capa mundos" id="mundos"><div class="mpanel wpanel">
   <div class="mtabs"><span class="px wtit">Elige tu mundo</span><button type="button" class="mcerrar" id="mundos-x" aria-label="Cerrar">✕</button></div>
+  <div class="w-portada"><div class="w-logo">Orfeo.</div><div class="w-sub">Escribe sin releer. Cada palabra te abre camino.</div><div class="w-elige">Elige tu mundo</div></div>
   <div class="mt-c">
     <p class="vt msub">Cada mundo guarda su propio progreso. Los que se leen de un libro necesitan tu ePub: se lee y se guarda solo en este dispositivo.</p>
-    <div id="mundos-lista"></div>
+    <div id="mundos-lista" class="wlista"></div>
   </div>
   <input type="file" id="epub-in" accept=".epub,application/epub+zip" hidden>
 </div></div>
@@ -1088,7 +1109,7 @@ function pintarHud(){
 }
 // vuelve al mundo: si hay zonas nuevas, la niebla se abre y Orfeo camina hasta donde llegaste
 function entrarMundo(){
-  const t=T();if(!t||vista!=='inicio')return;
+  const t=T();if(!t||vista!=='inicio'||portada())return;
   if(!activa()&&(!t.meta||!enRango(t.meta)))setTimeout(()=>pedirMeta(!!t.meta),400);
   const cv=$('mundo');if(cv.height!==MH()*PX){cv.width=MW*PX;cv.height=MH()*PX}
   pintarHud();
@@ -1280,7 +1301,11 @@ $('epub-in').addEventListener('change',async()=>{
 });
 
 /* ---------- selector de mundos ---------- */
-function abrirMundos(){SFX.toque();pintarMundos();$('menu').classList.remove('on');$('mundos').classList.add('on')}
+function abrirMundos(){SFX.toque();$('mundos').classList.remove('portada');pintarMundos();$('menu').classList.remove('on');$('mundos').classList.add('on')}
+const portada=()=>$('mundos').classList.contains('portada');
+// pantalla de inicio: lo primero que ves al abrir Orfeo es la elección de mundo
+function abrirPortada(){$('mundos').classList.add('portada','on');pintarMundos();document.querySelector('#mundos .wpanel').scrollTop=0}
+function cerrarMundos(){const era=portada();$('mundos').classList.remove('on','portada');if(era)entrarMundo()}
 function pintarMundos(){
   const grupos=[['cuento','Relatos cortos · de 300 a 15.000 palabras'],['novela','Relatos largos · de 15.000 palabras en adelante']];
   $('mundos-lista').innerHTML=grupos.map(([tipo,nombre])=>{
@@ -1292,7 +1317,7 @@ function pintarMundos(){
         <h4>${esc(m.titulo)}</h4><div class="wobra">${esc(m.obra)} · ${esc(m.autor)}${m.traductor?` · trad. ${esc(m.traductor)}`:''}</div>
         <div class="west">${m.zonas.length} zonas${t&&t.meta?` · meta <b>${nf(t.meta)}</b>`:''}${w?` · <b>${nf(w)}</b> palabras`:''}</div>
         ${necesita?`<div class="west ${tiene?'ok':''}">${tiene?'Libro cargado en este dispositivo':'Necesita tu ePub para leer la historia'}</div>`:''}
-        <div class="wbtns">${actual?'<button type="button" class="pxbtn pri" disabled>Jugando</button>':`<button type="button" class="pxbtn pri" data-jugar="${esc(m.id)}">Jugar</button>`}
+        <div class="wbtns">${actual?(portada()?`<button type="button" class="pxbtn pri" data-jugar="${esc(m.id)}">${t&&t.meta?'Continuar':'Jugar'}</button>`:'<button type="button" class="pxbtn pri" disabled>Jugando</button>'):`<button type="button" class="pxbtn pri" data-jugar="${esc(m.id)}">Jugar</button>`}
           ${necesita?`<button type="button" class="pxbtn" data-epub="${esc(m.id)}">${tiene?'Cambiar ePub':'Cargar ePub'}</button>`:''}</div>
       </div></div>`}).join('')}).join('');
   for(const c of $('mundos-lista').querySelectorAll('canvas[data-w]')){
@@ -1306,15 +1331,16 @@ $('mundos-lista').addEventListener('click',e=>{
   if(j)cambiarMundo(j.dataset.jugar);else if(ep)pedirEpub(ep.dataset.epub);
 });
 $('mundos-b').onclick=abrirMundos;
-$('mundos-x').onclick=()=>{SFX.toque();$('mundos').classList.remove('on')};
-$('mundos').addEventListener('click',e=>{if(e.target.id==='mundos')$('mundos').classList.remove('on')});
+$('mundos-x').onclick=()=>{SFX.toque();cerrarMundos()};
+$('mundos').addEventListener('click',e=>{if(e.target.id==='mundos'&&!portada())cerrarMundos()});
 function cambiarMundo(id){
-  const m=MUNDOS.find(x=>x.id===id);if(!m||m===P)return;
+  const m=MUNDOS.find(x=>x.id===id);if(!m)return;
+  if(m===P){SFX.toque();return cerrarMundos()}
   if(activa())return toast('Termina tu sesión antes de cambiar de mundo');
   P=m;S.mundo=id;anim=null;heroeU=null;chispas=[];
   prepararMundo();asegurarTemp();guardar();
   const cv=$('mundo');cv.width=MW*PX;cv.height=MH()*PX;
-  $('mundos').classList.remove('on');SFX.zona();
+  $('mundos').classList.remove('on','portada');SFX.zona();
   renderInicio();entrarMundo();
 }
 
@@ -1555,7 +1581,7 @@ async function conectar(){
   {const m=MUNDOS.find(x=>x.id===S.mundo);if(m&&m!==P){P=m;prepararMundo()}}
   asegurarTemp();revisarLibros();
   durSel=DUR.includes(S.dur)?S.dur:15;
-  pintarAccion();renderInicio();setTimeout(entrarMundo,60);
+  pintarAccion();renderInicio();if(vivas().some(x=>!x.cerrada))setTimeout(entrarMundo,60);else abrirPortada();
   for(const x of vivas())if(!x.cerrada&&x.pausa!=null)reanudar(x); // sesiones de la versión con pausa
   if(!NUBE){estado('Guardado en este dispositivo');return}
   estado('Conectando…');
